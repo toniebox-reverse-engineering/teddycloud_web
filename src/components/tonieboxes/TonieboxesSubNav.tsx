@@ -11,6 +11,7 @@ import {
     PlusOutlined,
     PlusSquareOutlined,
     SearchOutlined,
+    CloudUploadOutlined,
 } from "@ant-design/icons";
 import { useTeddyCloud } from "../../provider/TeddyCloudProvider";
 import { StyledSubMenu } from "../common/StyledComponents";
@@ -116,6 +117,22 @@ export const TonieboxesSubNav = () => {
             ),
             icon: React.createElement(TonieboxIcon),
             title: t("tonieboxes.navigationTitle"),
+        },
+        {
+            key: "boxupdate",
+            label: (
+                <Link
+                    to="/tonieboxes/boxupdate"
+                    onClick={() => {
+                        setNavOpen(false);
+                        setSubNavOpen(false);
+                    }}
+                >
+                    {t("cfw.update.navigationTitle")}
+                </Link>
+            ),
+            icon: React.createElement(CloudUploadOutlined),
+            title: t("cfw.update.navigationTitle"),
         },
         {
             key: "boxsetup",

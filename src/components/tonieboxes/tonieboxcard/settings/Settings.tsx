@@ -13,6 +13,8 @@ import { SettingsOptionItem } from "../../../common/form/SettingsOptionItem";
 import SettingsButton from "../../../common/buttons/SettingsButtons";
 import SettingsDataHandler from "../../../../data/SettingsDataHandler";
 import { useTriggerWriteConfig } from "../hooks/useTriggerWriteConfig";
+import { shownInBoxDialog } from "../../../cfw/cfwSettingsVisibility";
+import { useCfwBoxDialog } from "../../../cfw/useCfwBoxDialog";
 
 const api = new TeddyCloudApi(defaultAPIConfig());
 
@@ -34,6 +36,15 @@ export const Settings: React.FC<{ overlay: string; onClose?: () => void }> = ({
     const [reloadCount, setReloadCount] = useState(0); // eslint-disable-line @typescript-eslint/no-unused-vars
 
     SettingsDataHandler.initialize(addNotification, t);
+
+    const cfwState = useCfwBoxDialog(overlay, !loading);
+    const shownOptions = options?.options?.filter((option) =>
+        shownInBoxDialog(
+            option.iD,
+            cfwState,
+            Boolean(SettingsDataHandler.getInstance().getSetting(option.iD)?.overlayed),
+        ),
+    );
 
     useEffect(() => {
         const listener = () => setReloadCount((prev) => prev + 1);
@@ -168,7 +179,7 @@ export const Settings: React.FC<{ overlay: string; onClose?: () => void }> = ({
                         }}
                     >
                         <Form labelCol={{ span: 8 }} wrapperCol={{ span: 14 }} layout="horizontal">
-                            {options?.options?.map((option, index, array) => {
+                            {shownOptions?.map((option, index, array) => {
                                 if (
                                     option.iD.includes("core.settings_level") ||
                                     (!option.iD.includes("core.certdir") &&
@@ -176,6 +187,7 @@ export const Settings: React.FC<{ overlay: string; onClose?: () => void }> = ({
                                         !option.iD.includes("core.flex_") &&
                                         !option.iD.includes("core.contentdir") &&
                                         !option.iD.includes("toniebox.") &&
+                                        !option.iD.startsWith("cfw.") &&
                                         !option.iD.includes("cloud.enabled") &&
                                         !option.iD.includes("cloud.enableV1Claim") &&
                                         !option.iD.includes("cloud.enableV1CloudReset") &&

@@ -10,6 +10,8 @@ import SettingsButton from "../../common/buttons/SettingsButtons";
 import { SettingsOptionItem } from "../../common/form/SettingsOptionItem";
 import { useSettingsData } from "./hooks/useSettingsData";
 import { useStickySavePanel } from "./hooks/useStickySavePanel";
+import { hiddenInGlobalSettings } from "../../cfw/cfwSettingsVisibility";
+import { useCfwGlobalSettings } from "../../cfw/useCfwGlobalSettings";
 
 const { useToken } = theme;
 
@@ -27,7 +29,10 @@ export const Settings: React.FC = () => {
     const { options, settingsLevel, loading, handleChangeSettingsLevel } = useSettingsData();
     const { footerHeight, showArrow } = useStickySavePanel();
 
-    const settingsOptions: SettingsOption[] = (options?.options ?? []) as SettingsOption[];
+    const cfwState = useCfwGlobalSettings(!loading);
+    const settingsOptions: SettingsOption[] = ((options?.options ?? []) as SettingsOption[]).filter(
+        (option) => !hiddenInGlobalSettings(option.iD, cfwState),
+    );
 
     const savePanel = (
         <div
