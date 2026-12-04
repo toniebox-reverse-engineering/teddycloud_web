@@ -657,6 +657,21 @@ components:
                 overlayed:
                     type: string
                     description: "Object overlayed"
+                values:
+                    type: array
+                    description: "Fixed values of the object"
+                    items:
+                        type: object
+                        required:
+                            - value
+                            - label
+                        properties:
+                            value:
+                                type: integer
+                                description: "Value"
+                            label:
+                                type: string
+                                description: "Value label"
 
     responses:
         BadRequest:

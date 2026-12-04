@@ -2,6 +2,7 @@ import SettingsDataHandler from "../../../data/SettingsDataHandler";
 import { SettingsInputField } from "./SettingsInputField";
 import { SettingsInputNumberField } from "./SettingsInputNumberField";
 import { SettingsSwitchField } from "./SettingsSwitchField";
+import { SettingsSelectField } from "./SettingsSelectField";
 
 interface SettingsOptionItem {
     iD: string;
@@ -38,7 +39,17 @@ export const SettingsOptionItem: React.FC<SettingsOptionItem> = (props) => {
                         overlayId={props.overlayId}
                     />
                 )}
-                {type === "uint" && (
+                {type === "uint" && option.values && option.values.length > 0 && (
+                    <SettingsSelectField
+                        name={iD}
+                        label={label}
+                        description={description}
+                        values={option.values}
+                        overlayed={overlayedProp}
+                        overlayId={props.overlayId}
+                    />
+                )}
+                {type === "uint" && !(option.values && option.values.length > 0) && (
                     <SettingsInputNumberField
                         name={iD}
                         label={label}
