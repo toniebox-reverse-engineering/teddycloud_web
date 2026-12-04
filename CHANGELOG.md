@@ -25,6 +25,8 @@
 - gui: CFW: event tag actions and texts for the idle power-off times of a box [https://github.com/toniebox-reverse-engineering/teddycloud/issues/620](https://github.com/toniebox-reverse-engineering/teddycloud/issues/620)
 - gui: CFW: why and when a build counts as rolled back, on the "Box Update" page [https://github.com/toniebox-reverse-engineering/teddycloud/issues/620](https://github.com/toniebox-reverse-engineering/teddycloud/issues/620)
 - gui: ESP32 box setup: "Reset Box" now asks before writing and asks again for a backup of another box (MAC in the file name); a loaded file has to pass the patch step, a cancelled file dialog no longer leaves the page busy, and the chosen baud rate is used [https://github.com/toniebox-reverse-engineering/teddycloud_web/issues/359](https://github.com/toniebox-reverse-engineering/teddycloud_web/issues/359)
+- gui: CFW: set up a CC3200 box in the browser over Web Serial (backup, certificates, CA, bootloader, SD card content) for the custom firmware or for the original firmware with the HackieboxNG patches, or only the SD card content as a zip [https://github.com/toniebox-reverse-engineering/teddycloud/issues/437](https://github.com/toniebox-reverse-engineering/teddycloud/issues/437)
+- gui: CFW: the ESP32 flasher can write the custom firmware beside the original firmware, so the box starts it right after flashing [https://github.com/toniebox-reverse-engineering/teddycloud/issues/620](https://github.com/toniebox-reverse-engineering/teddycloud/issues/620)
 
 ### Commits
 

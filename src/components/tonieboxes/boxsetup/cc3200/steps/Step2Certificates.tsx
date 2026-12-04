@@ -5,7 +5,7 @@ import CodeSnippet from "../../../../common/elements/CodeSnippet";
 import { useState } from "react";
 import { CertificatesModal } from "../../../common/modals/CertificatesModal";
 import { CertificateIntro } from "../../common/elements/CertificateIntro";
-import { HwTool } from "../CC3200FlashingGuide";
+import { HwTool } from "../legacy/CC3200LegacyFlashingGuide";
 
 const { Paragraph } = Typography;
 

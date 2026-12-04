@@ -61,14 +61,38 @@ export const InstallGuide: React.FC<{ open: boolean }> = ({ open }) => {
                                             <strong>{t("cfw.update.guide.cc3200.title")}</strong>
                                         ),
                                         children: (
-                                            <Steps prefix="cfw.update.guide.cc3200" count={6} />
+                                            <>
+                                                <Steps prefix="cfw.update.guide.cc3200" count={6} />
+                                                <Paragraph>
+                                                    <Trans
+                                                        i18nKey="cfw.update.guide.cc3200.cardZip"
+                                                        components={{
+                                                            card: (
+                                                                <Link to="/tonieboxes/boxsetup/cc3200/flashing?way=card" />
+                                                            ),
+                                                        }}
+                                                    />
+                                                </Paragraph>
+                                            </>
                                         ),
                                     },
                                     {
                                         key: "esp32",
                                         label: <strong>{t("cfw.update.guide.esp32.title")}</strong>,
                                         children: (
-                                            <Steps prefix="cfw.update.guide.esp32" count={6} />
+                                            <>
+                                                <Steps prefix="cfw.update.guide.esp32" count={6} />
+                                                <Paragraph>
+                                                    <Trans
+                                                        i18nKey="cfw.update.guide.esp32.flasher"
+                                                        components={{
+                                                            flasher: (
+                                                                <Link to="/tonieboxes/boxsetup/esp32/flashing" />
+                                                            ),
+                                                        }}
+                                                    />
+                                                </Paragraph>
+                                            </>
                                         ),
                                     },
                                 ]}

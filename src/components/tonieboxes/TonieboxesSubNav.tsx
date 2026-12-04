@@ -279,6 +279,29 @@ export const TonieboxesSubNav = () => {
                     ),
                     icon: React.createElement(DeliveredProcedureOutlined),
                     title: t("tonieboxes.cc3200BoxFlashing.navigationTitle"),
+                    children: [
+                        {
+                            key: "cc3200legacy",
+                            label: (
+                                <Link
+                                    to="/tonieboxes/boxsetup/cc3200/legacy"
+                                    onClick={() => {
+                                        setNavOpen(false);
+                                        setSubNavOpen(false);
+                                    }}
+                                    style={{
+                                        overflow: "hidden",
+                                        textOverflow: "ellipsis",
+                                        color: "currentColor",
+                                    }}
+                                >
+                                    {t("tonieboxes.cc3200BoxFlashing.legacy.navigationTitle")}
+                                </Link>
+                            ),
+                            icon: React.createElement(DeliveredProcedureOutlined),
+                            title: t("tonieboxes.cc3200BoxFlashing.legacy.navigationTitle"),
+                        },
+                    ],
                 },
                 {
                     key: "cc3235",

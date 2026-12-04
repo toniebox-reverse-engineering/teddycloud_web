@@ -121,13 +121,15 @@ const formatConfig = (config: AltUrlCustom305): string => {
 }`;
 };
 
+/** altUrl.custom.305.json for hostname */
+export const createAltUrlPatch = (hostname: string) =>
+    formatConfig(getUpdatedAltUrlCustom305(hostname));
+
 export const useAltUrlCustomPatch = (hostname: string) => {
     const createPatch = useCallback(() => {
         if (!hostname) return;
 
-        const jsonData = getUpdatedAltUrlCustom305(hostname);
-        const jsonString = formatConfig(jsonData);
-        const blob = new Blob([jsonString], { type: "application/json" });
+        const blob = new Blob([createAltUrlPatch(hostname)], { type: "application/json" });
         const url = URL.createObjectURL(blob);
         const a = document.createElement("a");
         a.href = url;
