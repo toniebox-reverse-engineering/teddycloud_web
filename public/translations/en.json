@@ -27,6 +27,427 @@
         "username": "Username",
         "usernameRequired": "Username is required"
     },
+    "cfw": {
+        "saveError": "Saving failed",
+        "saved": "CFW settings saved",
+        "savedDetails": "Boxes with the custom firmware take them at once (remote control) or at their next check.",
+        "on": "On",
+        "off": "Off",
+        "minutes": "min",
+        "idleMinutesHint": "0 = 10 min as in the original, up to 65535 min (about 45 days)",
+        "speakerLimit": "Speaker volume limit",
+        "headphoneLimit": "Headphone volume limit",
+        "ledLevelLabel": "LED brightness",
+        "ledLevel": {
+            "0": "On",
+            "1": "Off (after the bright phase)",
+            "2": "Dimmed",
+            "5": "Off permanently",
+            "6": "Dimmed permanently"
+        },
+        "slapLock": "Slap lock",
+        "tiltLock": "Tilt lock",
+        "volumeLock": "Volume lock",
+        "volumeStep": "Step {{step}}",
+        "kind": "Use",
+        "kindNone": "No settings",
+        "kindProfile": "Figure with profile",
+        "kindEvent": "Event tag",
+        "tagIntro": "These settings apply to this tag on every box running the custom firmware. Boxes with the original firmware ignore them.",
+        "lastChange": "Last changed: {{time}} ({{origin}})",
+        "origin": {
+            "box": "on the box",
+            "server": "in teddyCloud",
+            "tool": "by a tool",
+            "unknown": "unknown"
+        },
+        "profile": {
+            "resume": "Resume",
+            "resumeHint": "The figure continues where it stopped last, even when other figures played in between.",
+            "resumeByGlobal": "Switched on by “Global resume”.",
+            "shuffle": "Shuffle",
+            "shuffleHint": "The chapters play in random order, each exactly once. A slap on the upside-down box starts a new order.",
+            "sleepTimer": "Sleep timer",
+            "sleepTimerHint": "After a third of the time the volume fades slowly; at the end the box switches off.",
+            "sleepAfter": "Switch off after",
+            "ledLevelHint": "Applies while the figure is on the box.",
+            "limitHint": "Highest volume while the figure is on the box; may be above the box's volume limit.",
+            "lockHint": "The figure wins in both directions.",
+            "fromBox": "As the box",
+            "ownValue": "This figure's own value",
+            "useBox": "Use the box's value",
+            "fromSettings": "As in the settings",
+            "useSettings": "Use the settings' value",
+            "globalResume": "Global resume",
+            "globalResumeHint": "The tonie continues on any box where it stopped on another one (includes resume). The box asks teddyCloud for the position when it is placed.",
+            "globalResumeOld": "These boxes have an older custom firmware without global resume; there the tonie does not continue where it stopped on another box: {{boxes}}"
+        },
+        "event": {
+            "intro": "An event tag plays nothing. When it is placed, the box carries out its actions: for the next figure placed within 60 s, or for the whole box.",
+            "scope": "Applies to",
+            "scopeHint": "An event tag changes either the next figure or the box's settings.",
+            "scopeFigure": "Next figure",
+            "scopeGlobal": "Whole box",
+            "actions": "Actions",
+            "tones": "Feedback tones",
+            "tonesHint": "Rising tones for \"switched on\", falling ones for \"switched off\". The LED confirmation always stays.",
+            "temporary": "Only until switch-off",
+            "temporaryHint": "The settings hold only until the box switches off and are not stored; afterwards the stored settings apply again. A lasting change of the same setting ends the temporary value.",
+            "temporaryOld": "These boxes have an older custom firmware: they do not take this tag and keep its earlier version, whose settings stay: {{boxes}}",
+            "noSource": "An event tag plays no content, so the source is hidden. An assigned source stays stored so you can switch back quickly, but no box gets it. Boxes without the custom firmware hear a notice instead."
+        },
+        "action": {
+            "resume": "Resume (remember position)",
+            "shuffle": "Shuffle",
+            "sleepTimer": "Sleep timer (permanent)",
+            "sleepTimerOnce": "Sleep timer (once)",
+            "volumeLimitFigure": "Volume limit of the figure (set with the ears)",
+            "ledLevelFigure": "LED brightness of the figure (set with the ears)",
+            "resetProfile": "Reset the figure's profile",
+            "slapLockFigure": "Slap lock of the figure",
+            "tiltLockFigure": "Tilt lock of the figure",
+            "volumeLockFigure": "Volume lock of the figure",
+            "ledLevelGlobal": "LED brightness of the box (set with the ears)",
+            "volumeLimitGlobal": "Volume limit of the box (set with the ears)",
+            "slapLockGlobal": "Slap lock of the box",
+            "tiltLockGlobal": "Tilt lock of the box",
+            "volumeLockGlobal": "Volume lock of the box",
+            "bothEarsOff": "Switch off with both ears",
+            "idleOffBattery": "Switch-off time on battery",
+            "idleOffStation": "Switch-off time on the charging station",
+            "sleepTimerOnceGlobal": "Sleep timer (once, for the next figure)"
+        },
+        "mode": {
+            "0": "Toggle",
+            "1": "Switch on",
+            "2": "Switch off",
+            "3": "Remove",
+            "earsSet": "Set with the ears",
+            "remove": "Remove"
+        },
+        "addAction": "Add action",
+        "removeAction": "Remove action",
+        "secondEarsActionIgnored": "Only the first action of this kind is set with the ears.",
+        "startCurrentVolume": "Start: current volume",
+        "startVolume": "Start: step {{step}}",
+        "startCurrentLed": "Start: current brightness",
+        "startLed": "Start: {{level}}",
+        "box": {
+            "badgeTooltip": "Custom firmware, build {{build}}",
+            "batteryTooltip": "Battery last reported: {{time}}",
+            "batteryTooltipStation": "Battery last reported: {{time}} · on the charging station",
+            "batteryRemaining": "About {{time}} of running time left",
+            "connected": "connected",
+            "notConnected": "not connected"
+        },
+        "remote": {
+            "open": "Remote control",
+            "title": "Remote control: {{name}}",
+            "notAvailable": "The box cannot be controlled right now",
+            "notAvailableHint": "It must be on and connected with the custom firmware, and remote control must be allowed in the settings.",
+            "state": "State",
+            "states": {
+                "idle": "Ready",
+                "idleWithFigure": "Ready (figure on the box)",
+                "playing": "Playing",
+                "paused": "Paused",
+                "preparing": "Loading",
+                "unknown": "Unknown"
+            },
+            "queued": "Waiting commands: {{count}}",
+            "tonie": "Tonie",
+            "chapter": "Chapter",
+            "volume": "Volume",
+            "volumeValue": "Step {{step}} of {{limit}} ({{output}})",
+            "speaker": "speaker",
+            "headphones": "headphones",
+            "battery": "Battery",
+            "charging": "charging",
+            "locks": "Locks",
+            "updated": "As of",
+            "prev": "Previous chapter",
+            "pause": "Pause",
+            "continue": "Continue",
+            "stop": "Stop",
+            "next": "Next chapter",
+            "refresh": "Request status",
+            "playContent": "Play content",
+            "selectTonie": "Select a tonie",
+            "fromLibrary": "From the library",
+            "figureOnBox": "A tonie is on the box. Take it off first.",
+            "remotePlay": "played remotely",
+            "play": "Play",
+            "playHint": "Only while no figure is on the box and the box is ready.",
+            "commandFailed": "Command not sent",
+            "lastResult": "Last command: {{command}} – {{result}} ({{time}})",
+            "results": {
+                "0": "done",
+                "1": "not possible right now",
+                "2": "invalid values"
+            },
+            "commands": {
+                "64": "Apply settings",
+                "65": "Pause",
+                "66": "Continue",
+                "67": "Stop",
+                "68": "Next chapter",
+                "69": "Previous chapter",
+                "70": "Volume",
+                "71": "Play content",
+                "72": "Status",
+                "73": "Update check"
+            }
+        },
+        "channel": {
+            "none": "None",
+            "release": "Release",
+            "beta": "Beta",
+            "alpha": "Alpha"
+        },
+        "update": {
+            "navigationTitle": "Box update",
+            "title": "Box update (custom firmware)",
+            "intro": "Manage the firmware images of the custom firmware and choose which box gets which image. A box fetches its update at start or on request. With \"Manual\" it only gets an image assigned to it, with \"Automatic\" the newest image of its channel.",
+            "boxes": "Boxes",
+            "box": "Box",
+            "running": "Running",
+            "channelLabel": "Channel",
+            "mode": "Delivery",
+            "manual": "Manual",
+            "automatic": "Automatic",
+            "assignedImage": "Assigned image",
+            "noAssignment": "None",
+            "deliverNow": "Now",
+            "deliverNowHint": "The box checks for the update at once (needs remote control), otherwise at its next start.",
+            "checking": "The box checks for the update now.",
+            "checkFailed": "The box cannot be reached now (needs remote control); it checks at its next start.",
+            "assigned": "Assignment saved",
+            "next": "Offered",
+            "nextHint": "The box gets this image at its next update check.",
+            "nothing": "nothing",
+            "disabled": "update off",
+            "notCfw": "Original firmware / unknown",
+            "rolledBack": "Build {{build}} was rolled back",
+            "rolledBackReason": {
+                "box": "Automatic: the bootloader went back to the previous build after a failed trial start.",
+                "left": "The box ran this build and now starts an older one again (picked by hand or fell back without a report).",
+                "attempts": "Offered several times but never started."
+            },
+            "confirmed": "Last update confirmed",
+            "pageNew": "New setup page {{version}}",
+            "pageNewHint": "The release package brings a setup page that differs from the one of the previous version for this box platform. Boxes with this firmware get it at their next start.",
+            "pageSame": "Setup page {{version}} unchanged",
+            "pageRequires": "needs {{version}}",
+            "pageRequiresHint": "The setup page has its own version and needs at least this firmware; a box with an older firmware does not get it.",
+            "pageOffered": "setup page {{version}} follows",
+            "pageOfferedHint": "The box has another setup page than the one of its firmware; teddyCloud delivers it at the next start after the freshness check.",
+            "pageWithNext": "with setup page {{version}}",
+            "pageWithNextHint": "With this image a new setup page also goes onto the box's card.",
+            "noDefaultPage": "No default setup page. Uploading an .htm file above sets it for images without their own.",
+            "defaultPage": "Default setup page for images without their own: {{version}}. Uploading an .htm file above replaces it.",
+            "pageUploadHint": "Upload a setup page (.htm) for this image only",
+            "pageUploaded": "Setup page stored",
+            "noBoxes": "No boxes",
+            "boxesHint": "An alpha channel also gets beta and release images, a beta channel also release images. Automatic delivery only updates to newer builds; an older image can be assigned manually. A box only gets images of its own platform. An ESP32 box with the original firmware gets the custom firmware once, when an image is assigned to it.",
+            "library": "Firmware images",
+            "uploadChannel": "Channel for the upload",
+            "uploadText": "Drop a release package (toniebox-cfw-*.zip), an image (ng-cfw*.bin / cfw-slot.bin, ESP32 .bin) or a setup page (.htm) here or click",
+            "uploadHint": "Checked are the digest, the build block and the CFW1 marker, for an ESP32 image also the image format, checksum and server block. The original firmware of the ESP32 box (app image or flash dump) is for the return and is delivered by assignment only.",
+            "uploaded": "Image uploaded",
+            "uploadFailed": "Upload failed",
+            "build": "Build",
+            "version": "Version",
+            "source": "Source",
+            "sourceUpload": "Upload",
+            "notes": "Notes",
+            "added": "Added",
+            "deleteConfirm": "Delete image {{build}}?",
+            "deleteManyConfirm": "Delete {{n}} image(s)?",
+            "deleteSelected": "Delete selected ({{n}})",
+            "deleteOld": "Delete old images ({{n}})",
+            "deletedCount": "{{n}} image(s) deleted",
+            "deleteFailed": "{{n}} image(s) not deleted",
+            "deleted": "Image deleted",
+            "noImages": "No images yet",
+            "github": "Download from GitHub",
+            "olderReleases": "Older releases on GitHub ({{n}})",
+            "githubRepo": "Repository",
+            "githubAuto": "Download automatically",
+            "githubAutoValues": {
+                "0": "Off (manual only)",
+                "1": "Release",
+                "2": "Release and beta",
+                "3": "Release, beta and alpha"
+            },
+            "githubInterval": "every",
+            "githubCheck": "Check now",
+            "githubChecked": "GitHub checked",
+            "githubFailed": "GitHub request failed",
+            "githubLastCheck": "Last check: {{time}} – {{message}}",
+            "githubNoRepo": "Once the firmware is published on GitHub, enter its repository (owner/name) here. Releases count as release, pre-releases with \"alpha\" in their name as alpha, other pre-releases as beta.",
+            "release": "Release",
+            "published": "Published",
+            "download": "Download",
+            "downloaded": "Image downloaded",
+            "downloadFailed": "Download failed",
+            "noImage": "no image",
+            "inLibrary": "in library",
+            "unassigned": "Assignment removed",
+            "platformName": {
+                "cc3200": "CC3200",
+                "esp32": "ESP32"
+            },
+            "esp32Install": "installs at the next update check",
+            "esp32InstallHint": "The box still runs its original firmware. At its next update check it gets the assigned image once, with this server already entered; afterwards it starts the custom firmware.",
+            "esp32Delivered": "Installation delivered: {{build}}",
+            "original": "Original firmware",
+            "originalChannel": "by assignment only",
+            "patched": "patched: {{patches}}",
+            "unpatched": "not patched",
+            "patchTitle": "Patches for the original firmware of the ESP32 box",
+            "patchHint": "Applies only to an image of the original firmware of the ESP32 box (an app image or a full flash dump, from which the slot with the highest version is taken). teddyCloud applies its patches as when flashing an ESP32 box: the host instead of Boxine's servers (at most as long as the name it replaces, i.e. 12 characters) and the port. If the image is patched already, give the host it holds now as the old host.",
+            "patchHost": "Host (teddyCloud)",
+            "patchHostOld": "old host (optional)",
+            "patchPort": "Port (optional)",
+            "esp32Return": "back to the original firmware {{version}}",
+            "esp32ReturnHint": "At its next update check the box gets the original firmware, writes it into the free slot and starts it. The previous original slot stays unchanged. The assignment is removed afterwards.",
+            "supportOff": "The custom firmware support of teddyCloud is switched off. Switch on \"CFW support\" in the settings to deliver firmware to the boxes.",
+            "githubRepoPlaceholder": "owner/name",
+            "guide": {
+                "title": "Getting the custom firmware onto a box",
+                "intro": "This is how a box that still runs the original firmware gets the custom firmware. The way depends on the chip of the box (<identify>identify the box version</identify>). teddyCloud's CFW support has to be switched on for it.",
+                "cc3200": {
+                    "cardZip": "A ready SD card content does steps 3 and 4 too (bootloader, firmware, setup page, server): <card>make the SD card zip</card>.",
+                    "step1": "The box must already run with teddyCloud and have the HackieboxNG SD bootloader. See <setup>Add Toniebox</setup> (CC3200) for how to do that.",
+                    "step2": "Take the release package of the custom firmware (<code>toniebox-cfw-….zip</code>), the same one you load into the library below, and unpack it on your computer.",
+                    "step3": "Copy the contents of <code>cc3200/card/</code> of the package into the root of the SD card: the adapted HackieboxNG bootloader with trial start and automatic return on updates, the firmware as <code>/revvox/boot/ng-cfw1.bin</code>, the boot state file <code>/revvox/boot/ngstate.bin</code>, the <code>/revvox/boot/ngCfg.json</code> with <code>\"activeImg\": \"cfw1\"</code> and <code>\"stateFile\"</code>, and the setup page <code>/cfw/setup.htm</code>. Save your own patch settings of the old <code>ngCfg.json</code> (for example <code>altUrl</code>) first and put them back afterwards.",
+                    "step4": "Enter the server in <code>/cfw/config.txt</code>: <code>host={{host}}</code> (and <code>port=</code> if needed). It can be changed later on the setup page of the box too.",
+                    "step5": "Put the card back and start the box. It reports to teddyCloud with the custom firmware and shows up here under \"Boxes\". All further updates come through this page.",
+                    "step6": "Back to the original firmware: in <code>/revvox/boot/ngCfg.json</code>, under <code>general</code>, set <code>\"activeImg\"</code> back to its previous value (usually <code>\"ofw1\"</code>) and delete the line <code>\"stateFile\"</code>. As long as <code>stateFile</code> is there, the bootloader starts the slot of the boot state file. The original firmware in the flash stays unchanged.",
+                    "title": "Toniebox with CC3200 chip (SD card)"
+                },
+                "esp32": {
+                    "title": "Toniebox with ESP32 chip (through teddyCloud)",
+                    "flasher": "If the box is open for flashing anyway, the <flasher>ESP32 flasher</flasher> writes the custom firmware along with it (choice in the flashing step); steps 2 to 5 are then not needed.",
+                    "step1": "The box must run the original firmware patched for teddyCloud, see <setup>Add Toniebox</setup> (ESP32). Keep the flash dump made there in a safe place.",
+                    "step2": "Load the flash dump of the original firmware into the library below (the patches for teddyCloud are explained at the upload). With it the box can go back to the original firmware at any time.",
+                    "step3": "Load the release package of the custom firmware (<code>toniebox-cfw-….zip</code>) into the library below.",
+                    "step4": "Under \"Boxes\" the box is listed as \"Original firmware / unknown\". Assign the ESP32 image to it.",
+                    "step5": "Restart the box. At its update check it downloads the image once, with this server ({{host}}) already set, writes it into the free slot and starts the custom firmware. The box does not have to be opened.",
+                    "step6": "Back to the original firmware: assign the image of the original firmware to the box. It installs it at its next update check."
+                },
+                "enable": "Switch on CFW support",
+                "enabled": "CFW support switched on"
+            },
+            "imagesInUse": "In use by: {{boxes}}.",
+            "notInLibrary": "not in the library"
+        },
+        "sectionTitle": "Custom firmware",
+        "loadError": "Could not load the CFW settings",
+        "messages": {
+            "boxNotFound": "Box not found",
+            "imageNotFound": "Image not found",
+            "ruidInvalid": "Tag ID missing or invalid",
+            "otherPlatform": "The image is for another box platform",
+            "checkingNow": "The box checks for an update now",
+            "portOutOfRange": "Port out of range",
+            "outOfMemory": "Out of memory on the server",
+            "settingsNotStored": "Could not store the settings",
+            "notSaved": "Could not save",
+            "invalidChannel": "The channel must be release, beta or alpha",
+            "assignmentRemoved": "Assignment removed",
+            "assignedNow": "Assigned; the box checks for the update now",
+            "assignedNextStart": "Assigned; the box takes it at its next start",
+            "invalidKind": "The use must be profile, event tag or none",
+            "eventActions": "An event tag needs 1 to 16 actions",
+            "unknownCommand": "Unknown command",
+            "invalidVolume": "The volume must be 0 to 15",
+            "remoteOff": "Remote control is switched off for this box",
+            "notConnected": "The box is not connected with the custom firmware",
+            "noRightOnFile": "No permission for this file",
+            "noTafOrPlaylist": "Not a TAF or playlist",
+            "noRemote": "The firmware of the box has no remote control",
+            "tooManyCommands": "Too many commands waiting",
+            "noImage": "No image received",
+            "tagMissing": "Release tag missing",
+            "cfwOff": "CFW support is off (cfw.enabled)",
+            "notReachable": "The box cannot be reached now",
+            "noBatteryLog": "No battery log for this box",
+            "noCardPackage": "No release package with a card tree for this build",
+            "invalidJson": "Invalid JSON",
+            "notOnline": "The box is not online",
+            "actionRange": "An action needs action 1 to 18 and mode 0 to 3",
+            "actionValue": "An action needs value 0 to 16383 (actions 17 and 18: minutes 0 to 65535)",
+            "hostChars": "A host may hold letters, digits, dots and dashes only",
+            "noBuildTime": "Build date and time of the app description empty or unreadable",
+            "checksumWrong": "Checksum or appended SHA-256 of the image wrong",
+            "imageNotStored": "Could not store the image",
+            "pageNotStored": "Could not store the page",
+            "debugBuild": "Debug build, the box would refuse it",
+            "flashMode": "Flash mode or size not DIO, 80 MHz, 8 MB",
+            "imageTooLarge": "Image larger than an app slot",
+            "noAppOrDump": "Neither an app image nor a flash dump with the original firmware in an app slot",
+            "noGithubRepo": "No GitHub repository set (cfw.firmware.github_repo, owner/name)",
+            "noEsp32Image": "No complete ESP32 app image",
+            "noImageInPackage": "No image in the package",
+            "noSetupPage": "No setup page (an HTML file of at most 65536 bytes)",
+            "noBuildBlock": "No valid build block",
+            "notApplication": "Not an application image",
+            "notCfwImage": "Not an image of the custom firmware (family marker CFW1 missing)",
+            "patchNotPackage": "Patches apply to a single original image, not to a release package",
+            "patchEsp32Only": "Patches apply to the original firmware of the ESP32 box only",
+            "patchOriginalOnly": "Patches apply to the original firmware only",
+            "releaseNoImage": "Release without a usable image",
+            "serverBlock": "Server block missing or not once",
+            "digestMismatch": "The SHA-256 digest at the end of the image does not match",
+            "oldEsp32Build": "The image carries a build block: an ESP32 build from before 2026-10-14",
+            "packageNotKept": "The package could not be kept for the installation in the browser",
+            "patchedNoApp": "The patched image is no app image",
+            "portNotPatchable": "The port cannot be patched in this version of the original firmware",
+            "noSuchConflict": "This conflict has already been decided",
+            "ruidOrBranchMissing": "Tag ID or position missing",
+            "assignedUpdateOff": "Assigned, but \"Firmware update\" is off for this box, so it is not offered",
+            "assignedRunning": "Assigned; the box already runs this image",
+            "assignedRolledBack": "Assigned, but the box has rolled this image back, so it is offered only with \"Offer rolled-back image again\""
+        },
+        "controls": {
+            "title": "Using a box with the custom firmware",
+            "intro": "Only the custom firmware has these gestures and functions; the original firmware does not know them.",
+            "restart": {
+                "title": "Slap upside down: start over",
+                "text": "Turn the box upside down (ears facing down) and slap it on the side: playback jumps back to the beginning of the figure, with the \"chapter back\" sound. With shuffle, a new random order starts. In the original firmware, a slap on the upside-down box only moves one chapter. Handy for audio books and figures with many chapters. The slap lock stops this gesture too."
+            },
+            "bothEars": {
+                "title": "Both ears briefly: switch off",
+                "text": "Press both ears together and let go within 2 s: the LED blinks lilac once, the box keeps the position and switches off at once, even with a figure on it. Holding longer works as before (5 s: setup mode, 10 s upside down: restart). Can be switched off in the box settings."
+            },
+            "anyTag": {
+                "title": "Any NFC tag as a figure",
+                "text": "Besides real Tonies, any ISO 15693 NFC tag works (e.g. stickers or cards). The box reads only its ID and never writes to it. Assign its content in teddyCloud like for any Tonie."
+            },
+            "event": {
+                "title": "Event tags",
+                "text": "An event tag plays nothing; it changes the next figure (placed within 60 s) or the box. Set it up in the Tonie's edit dialog. Confirmation: five turquoise blinks = switched on, five lilac blinks = switched off. While an event tag \"with the ears\" is on the box, the ears set the volume limit or the LED; holding one ear for 3 s switches between the two."
+            },
+            "locks": {
+                "title": "Locks",
+                "text": "Per box or per figure: slap lock (changing chapters, the upside-down slap included), tilt lock (winding) and volume lock (short ear press). A locked gesture does nothing at all: no sound, no blink."
+            }
+        },
+        "resume": {
+            "title": "Global resume",
+            "last": "Last heard on {{box}}, {{time}}",
+            "current": "Position from {{box}}, {{listened}} heard",
+            "conflictBadge": "Position conflict",
+            "titleLast": "Last played",
+            "conflict": "Two positions went apart. Until you choose, each box plays its own position.",
+            "choose": "Take this position",
+            "branch": "{{box}}: {{listened}} heard, reported {{time}}",
+            "chosen": "Position taken",
+            "changed": "The positions changed in the meantime. Please check them again.",
+            "playing": "Playing on {{box}} now"
+        }
+    },
     "common": {
         "cancel": "Cancel"
     },
@@ -1157,6 +1578,732 @@
             "saveFailed": "Could not save changes",
             "title": "Web login",
             "users": "Users"
+        },
+        "options": {
+            "log_level": {
+                "label": "Loglevel",
+                "description": "0=off - 6=verbose"
+            },
+            "log_color": {
+                "label": "Colored log",
+                "description": "Colored log"
+            },
+            "log_logFullAuth": {
+                "label": "Log auth",
+                "description": "Log full authentication of tags"
+            },
+            "core_server_http_port": {
+                "label": "HTTP port",
+                "description": "HTTP port for the webinterface"
+            },
+            "core_server_https_web_port": {
+                "label": "HTTPS Web port",
+                "description": "HTTPS port for the webinterface"
+            },
+            "core_server_https_api_port": {
+                "label": "HTTPS API port",
+                "description": "HTTPS port for the Toniebox API"
+            },
+            "core_server_bind_ip": {
+                "label": "Bind IP",
+                "description": "ip for binding the http ports to"
+            },
+            "core_host_url": {
+                "label": "Host URL",
+                "description": "URL to teddyCloud server"
+            },
+            "core_certdir": {
+                "label": "Cert dir",
+                "description": "Directory to upload genuine client certificates"
+            },
+            "core_contentdir": {
+                "label": "Content dir",
+                "description": "Directory for placing cloud content"
+            },
+            "core_librarydir": {
+                "label": "Library dir",
+                "description": "Directory of the audio library"
+            },
+            "core_datadir": {
+                "label": "Data dir",
+                "description": "Base directory for 'contentdir', 'firmwaredir', 'cachedir' and 'wwwdir' when they are relative"
+            },
+            "core_wwwdir": {
+                "label": "WWW dir",
+                "description": "Directory for web UI assets (relative to datadir, or absolute)"
+            },
+            "core_pluginsdir": {
+                "label": "Plugins dir",
+                "description": "Directory for web plugins (relative to wwwdir, or absolute)"
+            },
+            "core_firmwaredir": {
+                "label": "Firmware dir",
+                "description": "Directory to upload original firmware"
+            },
+            "core_cachedir": {
+                "label": "Cache dir",
+                "description": "Directory where to cache files downloaded from internet"
+            },
+            "core_sslkeylogfile": {
+                "label": "SSL-key logfile",
+                "description": "SSL/TLS key log filename"
+            },
+            "core_server_http_client_timeout": {
+                "label": "Connection timeout",
+                "description": "HTTP client connection timeout (default: 500ms)"
+            },
+            "core_file_upload_timeout_ms": {
+                "label": "File upload timeout",
+                "description": "Client-side timeout for file uploads in ms (15s–5min). Default 120s for large audio files."
+            },
+            "core_server_cert_file_ca": {
+                "label": "CA certificate",
+                "description": "CA certificate"
+            },
+            "core_server_cert_file_ca_der": {
+                "label": "CA certificate as DER",
+                "description": "CA certificate as DER"
+            },
+            "core_server_cert_file_ca_key": {
+                "label": "CA key",
+                "description": "CA key"
+            },
+            "core_server_cert_file_crt": {
+                "label": "Server certificate",
+                "description": "Server certificate"
+            },
+            "core_server_cert_file_key": {
+                "label": "Server key",
+                "description": "Server key"
+            },
+            "core_server_cert_data_ca": {
+                "label": "CA certificate data",
+                "description": "CA certificate data"
+            },
+            "core_server_cert_tb2_file_ca": {
+                "label": "CA certificate (TB2)",
+                "description": "CA certificate (TB2)"
+            },
+            "core_server_cert_tb2_file_ca_der": {
+                "label": "CA certificate as DER (TB2)",
+                "description": "CA certificate as DER (TB2)"
+            },
+            "core_server_cert_tb2_file_ca_key": {
+                "label": "CA key (TB2)",
+                "description": "CA key (TB2)"
+            },
+            "core_server_cert_tb2_file_crt": {
+                "label": "Server certificate (TB2)",
+                "description": "Server certificate (TB2)"
+            },
+            "core_server_cert_tb2_file_key": {
+                "label": "Server key (TB2)",
+                "description": "Server key (TB2)"
+            },
+            "core_server_cert_tb2_data_ca": {
+                "label": "CA certificate data (TB2)",
+                "description": "CA certificate data (TB2)"
+            },
+            "core_client_cert_file_ca": {
+                "label": "Client CA",
+                "description": "Client Certificate Authority"
+            },
+            "core_client_cert_file_crt": {
+                "label": "Client certificate",
+                "description": "Client certificate"
+            },
+            "core_client_cert_file_key": {
+                "label": "Client key",
+                "description": "Client key"
+            },
+            "core_client_cert_fake_file_ca": {
+                "label": "Fake Client CA",
+                "description": "Fake Client Certificate Authority"
+            },
+            "core_client_cert_fake_file_crt": {
+                "label": "Fake Client certificate",
+                "description": "Fake Client certificate"
+            },
+            "core_client_cert_fake_file_key": {
+                "label": "Fake Client key",
+                "description": "Fake Client key"
+            },
+            "core_allowOrigin": {
+                "label": "CORS Allow-Origin",
+                "description": "Set CORS Access-Control-Allow-Origin header"
+            },
+            "core_boxCertAuth": {
+                "label": "HTTPS box cert auth",
+                "description": "Client certificates are required for access to the HTTPS API for the boxes"
+            },
+            "core_allowPrivateFetch": {
+                "label": "Allow downloads from private networks",
+                "description": "Allow the server to download from addresses in the local/private network (e.g. images of tonies hosted on a NAS). Off by default, as a user-supplied URL could otherwise make the server read internal services (SSRF)."
+            },
+            "core_allowNewBox": {
+                "label": "Allow new boxes",
+                "description": "Allow new boxes to be added, if they try to connect"
+            },
+            "core_flex_enabled": {
+                "label": "Enable Flex-Tonie",
+                "description": "When enabled this UID always gets assigned the audio selected from web interface"
+            },
+            "core_flex_uid": {
+                "label": "Flex-Tonie UID",
+                "description": "UID which shall get selected audio files assigned"
+            },
+            "core_settings_level": {
+                "label": "Settings level",
+                "description": "1: Basic, 2: Detail, 3: Expert"
+            },
+            "core_tonies_json_auto_update": {
+                "label": "Auto-Update tonies.json",
+                "description": "Auto-Update tonies.json for Tonies information and images."
+            },
+            "core_full_taf_validation": {
+                "label": "Full TAF validation",
+                "description": "Validate TAFs by checking the audio length and the SHA1 hash. (may be slow, as file needs to be fully read!)"
+            },
+            "core_tap_taf_validation": {
+                "label": "TAP TAF validation",
+                "description": "Validate TAFs of TAPs by checking the audio length and the SHA1 hash. (may be slow, as file needs to be fully read!)"
+            },
+            "core_track_pos_taf_validation": {
+                "label": "Track position error TAF validation",
+                "description": "Validate TAFs when track position error occurs by checking the audio length and the SHA1 hash. (may be slow, as file needs to be fully read!)"
+            },
+            "security_mit_warnAccess": {
+                "label": "Warning on unwanted access",
+                "description": "If teddyCloud detects unusal access, warn on frontend until restart. (See on*)"
+            },
+            "security_mit_lockAccess": {
+                "label": "Lock on unwanted access",
+                "description": "If teddyCloud detects a unusal access, lock frontend until restart. (See on*)"
+            },
+            "security_mit_httpsOnly": {
+                "label": "On HTTPS only",
+                "description": "Lock/Warn on HTTPS port only."
+            },
+            "security_mit_onBlacklistDomain": {
+                "label": "Detect blacklist domains",
+                "description": "Lock/Warn, if domain is known to be public."
+            },
+            "security_mit_onCrawler": {
+                "label": "Detect crawlers",
+                "description": "Lock/Warn, if crawler is detected (User-Agent)."
+            },
+            "security_mit_onRobotsTxt": {
+                "label": "Detect robots.txt",
+                "description": "Lock/Warn, if robots.txt is accessed."
+            },
+            "cloud_enabled": {
+                "label": "Cloud enabled",
+                "description": "Generally enable cloud operation"
+            },
+            "cloud_remote_hostname": {
+                "label": "Cloud hostname",
+                "description": "Hostname of remote cloud server"
+            },
+            "cloud_remote_hostname_tb2": {
+                "label": "Cloud hostname TB2",
+                "description": "Hostname of remote cloud server of the TB2"
+            },
+            "cloud_remote_port": {
+                "label": "Cloud port",
+                "description": "Port of remote cloud server"
+            },
+            "cloud_remote_port_tb2": {
+                "label": "Cloud port TB2",
+                "description": "Port of remote cloud server of the TB2"
+            },
+            "cloud_enableV1Claim": {
+                "label": "Forward 'claim'",
+                "description": "Forward 'claim' queries to claim tonies in the household in the tonies cloud"
+            },
+            "cloud_enableV1CloudReset": {
+                "label": "Forward 'cloudReset'",
+                "description": "Forward 'cloudReset' queries to tonies cloud"
+            },
+            "cloud_enableV1FreshnessCheck": {
+                "label": "Forward 'freshnessCheck'",
+                "description": "Forward 'freshnessCheck' queries to mark new content as updated to tonies cloud"
+            },
+            "cloud_enableV3FreshnessCheck": {
+                "label": "Forward 'freshnessCheck' v3",
+                "description": "Forward 'freshnessCheck' v3 queries to mark new content as updated to tonies cloud"
+            },
+            "cloud_enableV1Log": {
+                "label": "Forward 'log'",
+                "description": "Forward 'log' queries to tonies cloud"
+            },
+            "cloud_enableV1Time": {
+                "label": "Forward 'time'",
+                "description": "Forward 'time' queries to tonies cloud"
+            },
+            "cloud_enableV1Ota": {
+                "label": "Forward 'ota'",
+                "description": "Forward 'ota' queries to tonies cloud"
+            },
+            "cloud_enableV3Ota": {
+                "label": "Forward 'check-ota' v3",
+                "description": "Forward 'check-ota' v3 queries to tonies cloud"
+            },
+            "cloud_enableV2Content": {
+                "label": "Forward 'content'",
+                "description": "Forward 'content' queries to download content from the tonies cloud"
+            },
+            "cloud_enableV3SetupStatus": {
+                "label": "Forward 'setup-status' v3",
+                "description": "Forward 'setup-status' v3 queries to tonies cloud"
+            },
+            "cloud_enableV3ContentMeta": {
+                "label": "Forward 'content-meta' v3",
+                "description": "Forward 'content-meta' v3 queries to tonies cloud"
+            },
+            "cloud_enableV3Chapter": {
+                "label": "Forward 'chapter' v3",
+                "description": "Forward 'chapter' v3 queries to tonies cloud"
+            },
+            "cloud_cacheOta": {
+                "label": "Cache OTA",
+                "description": "Cache OTA files in firmware dir of local server (this still blocks OTA if local OTA delivery is disabled)"
+            },
+            "cloud_localOta": {
+                "label": "Local OTA delivery",
+                "description": "Send local OTA files in firmware dir"
+            },
+            "cloud_cacheContent": {
+                "label": "Cache content",
+                "description": "Cache cloud content on local server"
+            },
+            "cloud_cacheToLibrary": {
+                "label": "Cache to library",
+                "description": "Cache cloud content to library"
+            },
+            "cloud_cacheToLibraryDir": {
+                "label": "Library cache directory",
+                "description": "Directory inside the library for cached cloud content"
+            },
+            "cloud_markCustomTagByPass": {
+                "label": "Autodetect custom tags (password)",
+                "description": "Automatically mark custom tags by password"
+            },
+            "cloud_markCustomTagByUid": {
+                "label": "Autodetect custom tags (uid)",
+                "description": "Automatically mark custom tags by uid"
+            },
+            "cloud_prioCustomContent": {
+                "label": "Prioritize custom content",
+                "description": "Prioritize custom content over tonies content (force update, only if \"Update content on lower audio id\" is disabled)"
+            },
+            "cloud_updateOnLowerAudioId": {
+                "label": "Update content on lower audio id",
+                "description": "Update content on a lower audio id"
+            },
+            "cloud_dumpRuidAuthContentJson": {
+                "label": "Dump rUID/auth",
+                "description": "Dump the rUID and authentication into the content JSON."
+            },
+            "cloud_autoMarkListenedOnSync": {
+                "label": "Auto-mark listened on sync",
+                "description": "Automatically mark library content as listened once a Toniebox downloads/plays it from this server"
+            },
+            "encode_bitrate": {
+                "label": "Opus bitrate",
+                "description": "Opus bitrate, tested 64, 96(default), 128, 192, 256 - be aware that this increases the TAF size!"
+            },
+            "encode_ffmpeg_stream_buffer_ms": {
+                "label": "Stream buffer ms",
+                "description": "Stream buffer for ffmpeg based streaming."
+            },
+            "encode_ffmpeg_stream_restart": {
+                "label": "Stream force restart",
+                "description": "If a stream is continued by the box, a new file is forced. This has the cost of a slower restart, but does not play the old buffered content and deletes the previous stream data on the box."
+            },
+            "encode_ffmpeg_sweep_startup_buffer": {
+                "label": "Sweep stream prebuffer",
+                "description": "Webradio streams often send several seconds as a buffer immediately. This may contain ads and will add up if you disalbe 'Stream force restart'."
+            },
+            "encode_ffmpeg_sweep_delay_ms": {
+                "label": "Sweep delay ms",
+                "description": "Wait x ms until sweeping is stopped and stream is started. Delays stream start, but may increase success."
+            },
+            "encode_stream_max_size": {
+                "label": "Max stream filesize",
+                "description": "The box may create an empty file this length for each stream. So if you have 10 streaming tonies you use, the box may block 10*240MB. The only downside is, that the box will stop after the file is full and you'll need to replace the tag onto the box. Must not be a multiply of 4096, Default: 251.658.239, so 240MB, which means around 6h."
+            },
+            "encode_use_frontend": {
+                "label": "Browser encoding",
+                "description": "Use browser-side encoding instead of server-side (requires modern browser with WebAssembly support)"
+            },
+            "frontend_split_model_content": {
+                "label": "Split content / model",
+                "description": "If enabled, the content of the TAF will be shown beside the model of the figurine"
+            },
+            "frontend_ignore_web_version_mismatch": {
+                "label": "Ignore web version mismatch",
+                "description": "Ignore web version mismatch and don't show the mismatch warning"
+            },
+            "frontend_confirm_audioplayer_close": {
+                "label": "Confirm audioplayer close",
+                "description": "Confirm dialog when closing the audioplayer during active playback"
+            },
+            "frontend_check_cc3200_cfw": {
+                "label": "Check for CFW on CC3200 box",
+                "description": "Enable detection of CFW on CC3200 boxes to link MAC addresses to IPs."
+            },
+            "frontend_check_teddycloud_update": {
+                "label": "Check for teddyCloud updates",
+                "description": "Show a notice when GitHub has a newer teddyCloud version"
+            },
+            "frontend_web_auth_enabled": {
+                "label": "Web UI login",
+                "description": "Require a login for the web interface. Manage users in the web UI. Disabled by default. Set TEDDYCLOUD_WEB_AUTH_DISABLE=1 to bypass."
+            },
+            "toniebox_api_access": {
+                "label": "API access",
+                "description": "Grant access to the API (default value for new boxes)"
+            },
+            "toniebox_overrideCloud": {
+                "label": "Override cloud settings",
+                "description": "Override tonies cloud settings for the toniebox with those set here"
+            },
+            "toniebox_boxGeneration": {
+                "label": "Box Generation",
+                "description": "Generation of the box (TB1/TB2)"
+            },
+            "toniebox_max_vol_spk": {
+                "label": "Limit speaker volume",
+                "description": "0=25%, 1=50%, 2=75%, 3=100%"
+            },
+            "toniebox_max_vol_hdp": {
+                "label": "Limit headphone volume",
+                "description": "0=25%, 1=50%, 2=75%, 3=100%"
+            },
+            "toniebox_slap_enabled": {
+                "label": "Slap to skip",
+                "description": "Enable track skip via slapping gesture"
+            },
+            "toniebox_slap_back_left": {
+                "label": "Slap direction",
+                "description": "Determine slap direction for skipping track: False for left-backward, True for left-forward"
+            },
+            "toniebox_led": {
+                "label": "LED brightness",
+                "description": "LED while the box is ready; off and dimmed permanently only with the custom firmware (other boxes: off or dimmed)"
+            },
+            "toniebox_overrideFields": {
+                "label": "Override unknown fields",
+                "description": "Override unknown fields 2 + 6"
+            },
+            "toniebox_field2": {
+                "label": "Field 2",
+                "description": "Unknown Toniebox setting, default 7"
+            },
+            "toniebox_field6": {
+                "label": "Field 6",
+                "description": "Unknown Toniebox setting, default 1"
+            },
+            "toniebox_certPin": {
+                "label": "Certificate pin",
+                "description": "SHA-256 of the certificate this box is known by. Empty: taken on the next connection, from the uploaded client.der of the box or from the box itself"
+            },
+            "cfw_enabled": {
+                "label": "CFW support",
+                "description": "Serve boxes with the custom firmware: hello, settings files, remote control, firmware updates and the CFW web API. Off: teddyCloud behaves as without CFW support, except that the requests only the custom firmware sends (setup page, update check of the ESP32 custom firmware) are still answered here and never passed on to the cloud"
+            },
+            "cfw_settings_sync": {
+                "label": "Sync tag and box settings",
+                "description": "Send tonie profiles, event tags and box settings to the box and take over changes made on the box"
+            },
+            "cfw_remote_control": {
+                "label": "Remote control",
+                "description": "Allow remote commands to the box over its log connection"
+            },
+            "cfw_show_tag_settings": {
+                "label": "Show CFW tonie settings",
+                "description": "Show the settings of the custom firmware (profile, event tag) when editing a tonie. Switched on once when the first box with the custom firmware connects"
+            },
+            "cfw_show_box_settings": {
+                "label": "Show CFW box settings",
+                "description": "Show the box settings of the custom firmware. They replace the volume limits in 25 % steps and 'Slap to skip', which boxes without the custom firmware then get derived from them. Switched on once when the first box with the custom firmware connects"
+            },
+            "cfw_show_battery": {
+                "label": "Show battery",
+                "description": "Show the battery voltage the box reported last and whether it stands on the charging station in the box list (custom firmware with the battery report)"
+            },
+            "cfw_battery_log": {
+                "label": "Battery log",
+                "description": "Append every battery report of the box to cfw/battery/<box>.csv in the config directory, for a later charge display"
+            },
+            "cfw_setup_page_update": {
+                "label": "Update the setup page",
+                "description": "Deliver the setup page of the firmware a box runs, or the default setup page, to boxes with the custom firmware; off: the page on the box's card stays as it is"
+            },
+            "cfw_global_resume": {
+                "label": "Global resume for all tonies",
+                "description": "Every tonie continues on any box where it stopped on another one, as if global resume were switched on for each; a tonie keeps the value set in its own settings. Live content and streams are left out"
+            },
+            "cfw_event_image": {
+                "label": "Event tag picture",
+                "description": "Picture shown for a tonie that is an event tag, instead of the picture of its content"
+            },
+            "cfw_event_notice_language": {
+                "label": "Event tag notice language",
+                "description": "An event tag plays no content. A box without the custom firmware hears a notice in this language instead"
+            },
+            "cfw_force_box_settings": {
+                "label": "Show CFW settings for this box",
+                "description": "Show the box settings of the custom firmware for this box although it has not connected with the custom firmware yet"
+            },
+            "cfw_box_speaker_limit": {
+                "label": "Limit speaker volume",
+                "description": "Highest speaker volume step. The original firmware knows only the steps 6, 9, 12 and 15 (25/50/75/100 %): boxes without the custom firmware get the nearest of them"
+            },
+            "cfw_box_headphone_limit": {
+                "label": "Limit headphone volume",
+                "description": "Highest headphone volume step. The original firmware knows only the steps 6, 9, 12 and 15 (25/50/75/100 %): boxes without the custom firmware get the nearest of them"
+            },
+            "cfw_box_both_ears_off": {
+                "label": "Switch off with both ears",
+                "description": "Pressing both ears briefly together switches the box off"
+            },
+            "cfw_box_slap_lock": {
+                "label": "Slap lock",
+                "description": "Slaps do nothing, the upside-down slap (start over) included. Boxes without the custom firmware get 'Slap to skip' off"
+            },
+            "cfw_box_tilt_lock": {
+                "label": "Tilt lock",
+                "description": "Tilting does not wind"
+            },
+            "cfw_box_volume_lock": {
+                "label": "Volume lock",
+                "description": "A short ear press does not change the volume"
+            },
+            "cfw_box_idle_off_battery": {
+                "label": "Switch-off time on battery",
+                "description": "Minutes after which the idle box switches itself off when it is not on the charging station (1 to 65535, about 45 days). Boxes without the custom firmware always switch off after 10 minutes"
+            },
+            "cfw_box_idle_off_station": {
+                "label": "Switch-off time on the charging station",
+                "description": "Minutes after which the idle box switches itself off while it stands on the charging station (1 to 65535, about 45 days). Boxes without the custom firmware always switch off after 10 minutes"
+            },
+            "cfw_update_enabled": {
+                "label": "Firmware update",
+                "description": "Offer custom firmware images to the box"
+            },
+            "cfw_update_channel": {
+                "label": "Update channel",
+                "description": "Automatic delivery only: which firmware images the box takes, release only or beta / alpha as well (None: no image). An assigned image is delivered whatever its channel"
+            },
+            "cfw_update_mode": {
+                "label": "Update delivery",
+                "description": "Manual: an image is delivered only when it is assigned to the box. Automatic: the newest image of the channel is delivered"
+            },
+            "cfw_update_target": {
+                "label": "Assigned image",
+                "description": "Build number of the image assigned to this box (manual delivery); empty: none"
+            },
+            "cfw_update_allow_rolled_back": {
+                "label": "Offer rolled-back image again",
+                "description": "Offer an image again that the box has rolled back"
+            },
+            "cfw_firmware_github_repo": {
+                "label": "GitHub repository",
+                "description": "owner/name of the GitHub repository whose releases hold the box firmware; empty: no download"
+            },
+            "cfw_firmware_github_download": {
+                "label": "Automatic download",
+                "description": "Which images are downloaded from GitHub automatically"
+            },
+            "cfw_firmware_github_interval": {
+                "label": "Check interval (h)",
+                "description": "Hours between two checks for new images on GitHub"
+            },
+            "toniebox2_baby_mode": {
+                "label": "Baby mode",
+                "description": "Enable baby mode (1 year)."
+            },
+            "toniebox2_lightring_brightness": {
+                "label": "LED brightness",
+                "description": "Lightring brightness"
+            },
+            "rtnl_logRaw": {
+                "label": "Log RTNL (bin)",
+                "description": "Enable logging for raw RTNL data"
+            },
+            "rtnl_logHuman": {
+                "label": "Log RTNL (csv)",
+                "description": "Enable logging for human-readable RTNL data"
+            },
+            "rtnl_logRawFile": {
+                "label": "RTNL bin file",
+                "description": "Specify the filepath for raw RTNL log"
+            },
+            "rtnl_logHumanFile": {
+                "label": "RTNL csv file",
+                "description": "Specify the filepath for human-readable RTNL log"
+            },
+            "pcap_enabled": {
+                "label": "Log HTTP(S) traffic",
+                "description": "Enable logging for HTTP(S) traffic into a .pcap file (needs restart)"
+            },
+            "pcap_filename": {
+                "label": "libpcap log file",
+                "description": "Specify the filepath for libpcap log"
+            },
+            "mqtt_enabled": {
+                "label": "Enable MQTT",
+                "description": "Enable MQTT client"
+            },
+            "mqtt_hostname": {
+                "label": "MQTT hostname",
+                "description": "IP or Hostname of the MQTT server"
+            },
+            "mqtt_port": {
+                "label": "MQTT port",
+                "description": "Port of MQTT server"
+            },
+            "mqtt_username": {
+                "label": "Username",
+                "description": "MQTT Username"
+            },
+            "mqtt_password": {
+                "label": "Password",
+                "description": "MQTT Password"
+            },
+            "mqtt_identification": {
+                "label": "Client identification",
+                "description": "Client identification"
+            },
+            "mqtt_topic": {
+                "label": "Topic prefix",
+                "description": "Topic prefix"
+            },
+            "mqtt_qosLevel": {
+                "label": "QoS level",
+                "description": "QoS level"
+            },
+            "mqtt_retain_will": {
+                "label": "Retain last will",
+                "description": "Retain last will message"
+            },
+            "mqtt_disable_on_error": {
+                "label": "Disable MQTT on error",
+                "description": "Disable MQTT if there were to many errors"
+            },
+            "mqtt_tls_enabled": {
+                "label": "Enable TLS",
+                "description": "Enable TLS/SSL encryption for MQTT connection"
+            },
+            "mqtt_tls_ca_file": {
+                "label": "CA certificate",
+                "description": "Path to CA certificate file (PEM format)"
+            },
+            "mqtt_tls_insecure": {
+                "label": "Skip verification",
+                "description": "Skip TLS certificate verification (insecure!)"
+            },
+            "mqtt_server_enabled": {
+                "label": "Enable MQTT Server",
+                "description": "Enable internal MQTT server"
+            },
+            "mqtt_server_port": {
+                "label": "MQTT Server port",
+                "description": "Port for internal MQTT server"
+            },
+            "mqtt_server_cert_crt": {
+                "label": "Server certificate",
+                "description": "Path to server certificate file (PEM format)"
+            },
+            "mqtt_server_cert_key": {
+                "label": "Server key",
+                "description": "Path to server key file (PEM format)"
+            },
+            "hass_name": {
+                "label": "Home Assistant name",
+                "description": "Home Assistant name"
+            },
+            "hass_id": {
+                "label": "Unique ID",
+                "description": "Unique ID to identify this device"
+            },
+            "tonie_json_cache_images": {
+                "label": "Cache images",
+                "description": "Cache figurine images locally"
+            },
+            "tonie_json_cache_preload": {
+                "label": "Preload all images",
+                "description": "Download all figurine images on startup. This will take several minutes the first time you start TeddyCloud."
+            },
+            "tonie_json_custom_backup_keep": {
+                "label": "Custom JSON backups",
+                "description": "How many timestamped backups of tonies.custom.json to keep (0 disables retention)."
+            },
+            "debug_web_pcm_encode_console_url": {
+                "label": "PCM Console URL",
+                "description": "Caches the PCM of the browser-side encoding and prints a download link to the browser console."
+            },
+            "core_server_cert_file_web_crt": {
+                "label": "Web certificate",
+                "description": "Certificate chain (PEM, e.g. fullchain.pem of Let's Encrypt) for the HTTPS web port. Empty uses the server certificate. Reloaded when the file changes."
+            },
+            "core_server_cert_file_web_key": {
+                "label": "Web certificate key",
+                "description": "Private key (PEM) of the web certificate."
+            },
+            "frontend_default_ui": {
+                "label": "Default web interface",
+                "description": "What the address of teddyCloud opens: the classic web interface, or web2 (the new one, under /web/v2/) when it is installed"
+            },
+            "web_auth_require_2fa": {
+                "label": "Require 2FA",
+                "description": "Every web user must set up two-factor authentication (TOTP) at the next login."
+            },
+            "web_auth_password_min_length": {
+                "label": "Minimum password length",
+                "description": "Minimum length of new web user passwords. Existing passwords keep working."
+            },
+            "web_auth_session_days": {
+                "label": "Session lifetime (days)",
+                "description": "A login expires after this many days at the latest."
+            },
+            "web_auth_session_idle_hours": {
+                "label": "Session idle timeout (hours)",
+                "description": "A login expires after this many hours without use. 0 disables the idle timeout."
+            },
+            "web_auth_lockout_attempts": {
+                "label": "Failed logins before lockout",
+                "description": "Failed logins from one address before it is locked. Each further lockout doubles the time (max. 24 hours)."
+            },
+            "web_auth_lockout_minutes": {
+                "label": "Lockout time (minutes)",
+                "description": "Duration of the first lockout after failed logins."
+            },
+            "web_auth_trusted_proxies": {
+                "label": "Trusted reverse proxies",
+                "description": "Addresses or networks (e.g. 172.18.0.0/16) of reverse proxies whose X-Forwarded-For and X-Forwarded-Proto headers are trusted. Leave empty without a proxy."
+            },
+            "web_auth_lan_networks": {
+                "label": "Local networks",
+                "description": "Networks treated as local (LAN). Users marked as LAN only can log in from these networks only."
+            },
+            "web_auth_remote_access": {
+                "label": "Web UI from outside",
+                "description": "Allow the web UI from addresses outside the local networks. If disabled, only local networks and the allowed networks can reach it."
+            },
+            "web_auth_remote_https_only": {
+                "label": "HTTPS only from outside",
+                "description": "Reject plain HTTP to the web UI from addresses outside the local networks (direct TLS or a trusted proxy with X-Forwarded-Proto: https)."
+            },
+            "web_auth_allow_networks": {
+                "label": "Allowed networks",
+                "description": "Additional networks (e.g. a VPN) that may reach the web UI when access from outside is disabled."
+            },
+            "web_auth_deny_networks": {
+                "label": "Blocked networks",
+                "description": "Addresses or networks that may never reach the web UI."
+            }
         }
     },
     "teddycloud": {
@@ -1572,7 +2719,128 @@
             "proceedWithoutCustomBootloader": "Proceed without the custom bootloader",
             "tagConnector": "Nearly attached Tag Connector",
             "title": "CC3200 Box Flashing",
-            "usingThinWiresAsTagConnector": "Thin wires used as a connector"
+            "usingThinWiresAsTagConnector": "Thin wires used as a connector",
+            "browser": {
+                "ackFw": "The box had the current firmware and played a tonie",
+                "ackRisk": "I have read the note on the risk",
+                "ackUart": "Set to 3.3 V, current driver installed",
+                "acksFirst": "Confirm the notes above first, then you can go on.",
+                "backupDone": "Backup done: {{files}} files, flash {{kb}} KB. Box {{mac}}.",
+                "backupFailed": "Not all files could be read: {{list}}",
+                "backupFirst": "Download the backup first, then you can go on.",
+                "backupStored": "The flash dump is stored on the server in the firmware folder: {{name}}",
+                "bootloader": "Bootloader",
+                "bootloaderConfirm": "Write the bootloader to the flash?",
+                "bootloaderConfirmText": "Afterwards the box starts from the SD card. Without a matching card it does not start until the card is ready.",
+                "bootloaderDone": "Bootloader installed",
+                "bootloaderRun": "Install the bootloader",
+                "bootloaderSkip": "Go on without the bootloader?",
+                "bootloaderSkipText": "The bootloader is not installed yet. Without it the box does not start the custom firmware from the SD card. Skip only if HackieboxNG with the matching preloader is installed already.",
+                "bootloaderText": "Moves the original bootloader to /sys/pre-img.bin and installs the SD bootloader's preloader as /sys/mcuimg.bin. With HackieboxNG installed already, only the preloader is renewed.",
+                "bootloaderUpToDate": "The preloader is up to date already",
+                "card": "SD card",
+                "cardBuilding": "putting the card content together …",
+                "cardDownload": "Download the card content",
+                "cardOnlyCfg": "Note: the zip has a new /revvox/boot/ngCfg.json. Save your own patch settings for the original firmware in it (e.g. altUrl) first and put them back afterwards.",
+                "cardOnlyText": "For a box that runs HackieboxNG already, or to make the card of a set-up box again: only the content of the SD card is made here. The box needs the certificate of this teddyCloud as /cert/c2.der in its flash (with HackieboxNG and the altCa patch usually there already).",
+                "cardSaved": "Card content downloaded",
+                "cardText": "Download the card content and unpack it into the root of the SD card (existing content stays, ngCfg.json is replaced). Put the card in, assemble the box and start it: it starts the custom firmware and reports to teddyCloud.",
+                "certs": "Certificates and CA",
+                "certsDone": "Certificates stored, CA written",
+                "certsRun": "Store certificates and write the CA",
+                "certsSkip": "Go on without certificates and CA?",
+                "certsSkipText": "The certificates are not stored in teddyCloud yet and the CA is not on the box yet. Without both the box cannot reach teddyCloud. Skip only if this is done already.",
+                "certsText": "Stores the box's certificates in teddyCloud (under its MAC, as the defaults only where there are none) and writes this teddyCloud's CA as /cert/c2.der to the box. The original CA stays for the original firmware.",
+                "connect": "Connect and back up",
+                "connectText": "Connects to the box, reads the whole flash and all files twice each and compares. You download the backup afterwards; keep it safe, it is the way back.",
+                "connected": "connected",
+                "connecting": "Connecting …",
+                "disconnect": "Disconnect",
+                "downloadBackup": "Download the backup",
+                "hasHackiebox": "HackieboxNG is installed already (/sys/pre-img.bin present).",
+                "host": "Host name or IP",
+                "hostHint": "Name or IP under which the box reaches teddyCloud directly, on the box port. Not the address of a reverse proxy: the box checks teddyCloud's certificate.",
+                "hostSeen": "Suggested: {{host}}, the other boxes reach teddyCloud through it. Not the address of a reverse proxy.",
+                "https": "The browser allows the serial port only over HTTPS (Chrome or Edge on a computer).",
+                "hwEsp32c3": "ESP32-C3 as a gateway",
+                "uartAckHint": "Some USB-UART adapters do not send the break reliably; the ESP32-C3 gateway avoids that.",
+                "hwTool": "Connected through",
+                "hwUart": "UART adapter",
+                "intro": "The browser does the backup, certificates, CA replacement and bootloader over the serial port and offers the content of the SD card as a download. The original firmware stays on the box; as chosen, the box starts the custom firmware or its original firmware with teddyCloud.",
+                "log": "Log",
+                "mac": "MAC of the box",
+                "macFirst": "Enter the MAC of the box first (12 characters).",
+                "macHint": "Read from the box certificate; otherwise copy it from the bottom of the box.",
+                "noSerial": "This browser cannot open a serial port; use Chrome or Edge on a computer, or the legacy method.",
+                "notConnected": "Not connected",
+                "port": "Port",
+                "readingFile": "Reading {{name}} ({{i}}/{{n}})",
+                "readingFlash": "Reading the flash …",
+                "release": "Firmware package",
+                "releaseNone": "No release package with a card tree in the library. Load a release package (toniebox-cfw-….zip) under Box Update, by upload or from GitHub; CFW support has to be on.",
+                "reset": "Reset of the box",
+                "resetAsk": "Briefly connect RST of the box to GND (SOP2 stays bridged), then OK.",
+                "resetDtr": "Through the adapter's DTR",
+                "resetManual": "By hand",
+                "showBoxesHint": "Put the box together, switch it on, freshness check (press one ear for 3 s); then it should be listed under \"Tonieboxes\".",
+                "skipAnyway": "Go on anyway",
+                "statusDone": "Done",
+                "statusFailed": "Failed",
+                "statusIdle": "Ready: nothing is running.",
+                "statusRunning": "Running, please wait and keep the box connected",
+                "statusWorking": "working …",
+                "stepPrepare": "Prepare",
+                "title": "CC3200 in the browser",
+                "wayBrowser": "In the browser",
+                "wayCard": "SD card only",
+                "errors": {
+                    "adapterDisconnected": "The serial adapter is disconnected.",
+                    "fatEntry": "Incorrect file table entry (index {{index}} instead of {{expected}}).",
+                    "noAck": "The box did not acknowledge command 0x{{opcode}}.",
+                    "packetTimeout": "No answer from the box (timeout).",
+                    "packetIncomplete": "The answer of the box is incomplete.",
+                    "packetChecksum": "The answer of the box has a wrong checksum.",
+                    "noBreakAck": "No answer to the break condition: is the box in its bootloader (SOP2, reset)?",
+                    "versionLength": "The version info should be 28 bytes, got {{length}}.",
+                    "bootloaderUnsupported": "Bootloader {{version}} is not supported.",
+                    "nwpNoAck": "No answer after starting the NWP bootloader.",
+                    "noStorageList": "The box sent no storage list.",
+                    "storageInfoShort": "The storage info is too short.",
+                    "noSerialFlash": "The box reports no serial flash.",
+                    "noSram": "The box reports no SRAM.",
+                    "beyondStorage": "{{size}} bytes at {{offset}} are beyond the {{total}} bytes of the storage.",
+                    "shortRead": "Got {{length}} bytes, asked for {{size}}.",
+                    "flashReadsDiffer": "The two reads of the flash differ; check the wiring and read again.",
+                    "noFileTable": "No valid file table on the box.",
+                    "fileInfoShort": "The file info is too short.",
+                    "openFailed": "Opening {{name}} failed.",
+                    "closeFailed": "Closing the file failed (0x{{status}}).",
+                    "fileMissing": "{{name}} does not exist on the box.",
+                    "readFailed": "Reading {{name}} failed.",
+                    "fileReadsDiffer": "The two reads of {{name}} differ.",
+                    "nothingToWrite": "{{name}}: nothing to write.",
+                    "eraseFailed": "Erasing {{name}} failed (0x{{status}}).",
+                    "tooBig": "{{name}} is too big.",
+                    "writeFailed": "Writing {{name}} at {{pos}} failed.",
+                    "verifyFailed": "{{name}} reads back different from what was written.",
+                    "certsMissing": "Missing on the box: {{names}}",
+                    "noPreloader": "The package has no preloader.",
+                    "noMcuimg": "/sys/mcuimg.bin was not in the backup.",
+                    "noOriginal": "An earlier run broke off while writing the preloader, and the original bootloader /sys/pre-img.bin is missing. Restore it from the backup first.",
+                    "unnamedFiles": "{{count}} files have no name in the file table and no known name.",
+                    "other": "{{message}}"
+                },
+                "firmware": "Firmware of the box",
+                "firmwareOfw": "Original firmware",
+                "firmwareCfw": "Custom firmware",
+                "firmwareOfwText": "The box starts its original firmware and connects to teddyCloud through the HackieboxNG patches altCa and altUrl. Bootloader and patches come from the current HackieboxNG release on GitHub, which teddyCloud downloads.",
+                "cardTextOfw": "Download the card content and unpack it into the root of the SD card (existing content stays, ngCfg.json is replaced). Put the card in, assemble the box and start it: it starts the original firmware with the patches and reports to teddyCloud. The host name may be 12 characters at most."
+            },
+            "hintLegacyApproach": "If you prefer not to use a browser that supports WebSerial, you can still use the legacy method (no GUI, command line only).",
+            "legacy": {
+                "navigationTitle": "CC3200 Legacy method",
+                "title": "Legacy method of flashing"
+            }
         },
         "cc3235BoxFlashing": {
             "certificatesDumpedCAreplacementFlashed": "Certificates dumped and CA replacement flashed",
@@ -1713,6 +2981,12 @@
                 "automatically": "Automatically",
                 "backupFlash": "Important: Backup your original unpatched firmware",
                 "cancel": "Cancel",
+                "cfwCustom": "Custom firmware",
+                "cfwFirmware": "Firmware",
+                "cfwHint": "The custom firmware goes into a free app slot beside the original firmware and starts right after flashing. If it does not confirm itself three times in a row, the box starts the original firmware again. If the box gets stuck in a start loop before that, only writing back the flash dump helps: keep it safe.",
+                "cfwNoImage": "For the custom firmware, load a release with an ESP32 image into Box Update → Library.",
+                "cfwOriginal": "Original firmware (patched for teddyCloud)",
+                "cfwSupportOff": "For the custom firmware, switch on CFW support (Settings → Custom Firmware) and load a release into Box Update → Library.",
                 "chipMAC": "Chip MAC",
                 "chipType": "Chip Type",
                 "chipTypeError": "Chip type error - unexpected type read. Read {{actualtype}}, expected {{expectedtype}}. Abort processing, check connection and try again!",

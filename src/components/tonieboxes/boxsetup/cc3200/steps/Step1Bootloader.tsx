@@ -6,7 +6,7 @@ import { Link } from "react-router-dom";
 import cc3200cfwUpdate from "../../../../../assets/boxSetup/cc3200_installCfwFlashUpload.png";
 import CodeSnippet from "../../../../common/elements/CodeSnippet";
 import { ExportOutlined } from "@ant-design/icons";
-import { HwTool } from "../CC3200FlashingGuide";
+import { HwTool } from "../legacy/CC3200LegacyFlashingGuide";
 
 const { Paragraph } = Typography;
 
