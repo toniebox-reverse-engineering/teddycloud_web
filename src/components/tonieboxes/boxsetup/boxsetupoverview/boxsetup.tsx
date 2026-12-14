@@ -104,6 +104,13 @@ export const BoxSetupContent: React.FC = () => {
                         </li>
                         <li>
                             <Link to="/tonieboxes/boxsetup/cc3200/flashing">CC3200</Link>
+                            <ul style={{ marginBottom: 0 }}>
+                                <li>
+                                    <Link to="/tonieboxes/boxsetup/cc3200/legacy">
+                                        {t("tonieboxes.cc3200BoxFlashing.legacy.navigationTitle")}
+                                    </Link>
+                                </li>
+                            </ul>
                         </li>
                         <li>
                             <Link to="/tonieboxes/boxsetup/cc3235/flashing">CC3235</Link>

@@ -165,6 +165,8 @@ export interface CfwImage {
     pageLabel?: string;
     /** the firmware the page needs at least (its cfw-page-requires), "" when it names none */
     pageRequires?: string;
+    /** the release package is kept with this CC3200 image (preloader, card tree) */
+    package?: boolean;
 }
 
 /** teddyCloud's patches of an original ESP32 image on upload; empty or 0: none */
