@@ -19,6 +19,8 @@ import { TafDownloadPanel, buildTafDownloadTracks } from "./TafTrackDownloadModa
 import { toSameOriginUrl } from "../../../../utils/downloads/tafDownload";
 import { sanitizeDownloadName } from "../../../../utils/files/sanitizeDownloadName";
 import { withBase } from "../../../../utils/basePath";
+import { cfwApi } from "../../../../api/cfwApi";
+import { useCfwTagSettingsVisible } from "../../../cfw/useCfwTagSettingsVisible";
 
 const api = new TeddyCloudApi(defaultAPIConfig());
 
@@ -65,6 +67,23 @@ const TonieInformationModal: React.FC<InformationModalProps> = ({
     const [informationFromSource, setInformationFromSource] = useState<boolean>(false);
     const [sourcePic, setSourcePic] = useState<string>("");
     const [sourceTracks, setSourceTracks] = useState<string[]>([]);
+
+    // an event tag plays nothing, so its content's tracks do not apply
+    const ruid = "ruid" in tonieCardOrTAFRecord ? tonieCardOrTAFRecord.ruid : "";
+    const showCfw = useCfwTagSettingsVisible(open && Boolean(ruid));
+    const [isEventTag, setIsEventTag] = useState(false);
+    useEffect(() => {
+        setIsEventTag(false);
+        if (!showCfw) return;
+        let current = true;
+        cfwApi
+            .tag(ruid)
+            .then((tag) => current && setIsEventTag(tag.kind === "event"))
+            .catch(() => undefined);
+        return () => {
+            current = false;
+        };
+    }, [showCfw, ruid]);
 
     useEffect(() => {
         if (
@@ -390,7 +409,9 @@ const TonieInformationModal: React.FC<InformationModalProps> = ({
                     ) : (
                         ""
                     )}
-                    {downloadTracks.length > 0 ? (
+                    {isEventTag ? (
+                        <></>
+                    ) : downloadTracks.length > 0 ? (
                         <>
                             <strong>{t("tonies.infoModal.tracklist")}</strong>
                             {canDownloadAudio ? (

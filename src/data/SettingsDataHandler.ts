@@ -15,6 +15,7 @@ export interface Setting {
     initialValue?: boolean | string | number;
     initialOverlayed?: boolean | undefined;
     overlayId?: string;
+    values?: { value: number; label: string }[];
 }
 
 const api = new TeddyCloudApi(defaultAPIConfig());
