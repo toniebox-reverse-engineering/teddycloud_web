@@ -14,6 +14,7 @@
 - Added `corrupt` and `redownloadUrl` to the tag index, a forced cloud download (`force=true`) and a full TAF check on demand (`getTagInfo?validate=true`) [https://github.com/toniebox-reverse-engineering/teddycloud/issues/338](https://github.com/toniebox-reverse-engineering/teddycloud/issues/338)
 - gui: Show corrupted TAF files on the Tonie card, check a TAF on demand and redownload it from the cloud in the Tonie information [https://github.com/toniebox-reverse-engineering/teddycloud/issues/338](https://github.com/toniebox-reverse-engineering/teddycloud/issues/338)
 - gui: ESP32 box setup: "Reset Box" now asks before writing and asks again for a backup of another box (MAC in the file name); a loaded file has to pass the patch step, a cancelled file dialog no longer leaves the page busy, and the chosen baud rate is used [https://github.com/toniebox-reverse-engineering/teddycloud_web/issues/359](https://github.com/toniebox-reverse-engineering/teddycloud_web/issues/359)
+- gui: Server-side encoding uploads the original files instead of decoding them in the browser first, so large files no longer crash the page on iOS [https://github.com/toniebox-reverse-engineering/teddycloud_web/issues/196](https://github.com/toniebox-reverse-engineering/teddycloud_web/issues/196) [https://github.com/toniebox-reverse-engineering/teddycloud/issues/384](https://github.com/toniebox-reverse-engineering/teddycloud/issues/384)
 
 ### Commits
 
