@@ -59,6 +59,10 @@ const CustomFilterHelpModal: React.FC<CustomFilterHelpModalProps> = ({ open, onC
             description: t("tonies.tonies.filterBar.customFilterHelp.fields.hasCloudAuth"),
         },
         {
+            field: "isOriginalTonie",
+            description: t("tonies.tonies.filterBar.customFilterHelp.fields.isOriginalTonie"),
+        },
+        {
             field: "tracks",
             description: t("tonies.tonies.filterBar.customFilterHelp.fields.tracks"),
         },

@@ -2596,6 +2596,7 @@
                         "episode": "The episode name of the Tonie.",
                         "exists": "Whether the Tonie exists (true/false).",
                         "hasCloudAuth": "Whether the Tonie has cloud authorization (true/false).",
+                        "isOriginalTonie": "Whether it is an original Tonie, not a custom tag (true/false).",
                         "language": "The language of the Tonie.",
                         "live": "Whether the Tonie is marked as live (true/false).",
                         "model": "The model of the Tonie.",
@@ -2654,6 +2655,7 @@
                 "filterLabel": "Filter",
                 "filters": "Filter profiles",
                 "hasCloudAuth": "Set cloud auth",
+                "isOriginalTonie": "Original Tonie",
                 "hideFilters": "Hide filters",
                 "invalid": "Valid No",
                 "languagePlaceholder": "Select language",
@@ -2672,6 +2674,7 @@
                 "statusFilters": "Status filter",
                 "title": "Filter bar",
                 "unsetHasCloudAuth": "No cloud auth",
+                "unsetIsOriginalTonie": "No original Tonie",
                 "unsetLive": "Live disabled",
                 "unsetNoCloud": "Cloud enabled",
                 "valid": "Valid Yes"

@@ -18,6 +18,8 @@ export type TonieCardProps = {
     live: boolean;
     nocloud: boolean;
     hasCloudAuth: boolean;
+    /** missing on a TeddyCloud older than the web UI */
+    isOriginalTonie?: boolean;
     source: string;
     audioUrl: string;
     downloadTriggerUrl: string;
