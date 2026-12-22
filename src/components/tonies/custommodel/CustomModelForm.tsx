@@ -12,13 +12,30 @@ import {
     Typography,
 } from "antd";
 import { EyeOutlined } from "@ant-design/icons";
+import {
+    DndContext,
+    KeyboardSensor,
+    PointerSensor,
+    closestCenter,
+    useSensor,
+    useSensors,
+} from "@dnd-kit/core";
+import {
+    SortableContext,
+    sortableKeyboardCoordinates,
+    verticalListSortingStrategy,
+} from "@dnd-kit/sortable";
 import { useTranslation } from "react-i18next";
 import type { FormInstance } from "antd/es/form";
 
 import { toPreviewableImageUrl } from "../common/utils/imagePathUtils";
 import { languageOptions, toLanguageCode } from "../../common/icons/LanguageFlagIcon";
+import { SortableTrackRow } from "./input/SortableTrackRow";
 import type { CustomEntry, FormValues } from "./types/customModelEditorTypes";
 import { formatTrackTime, toTrackArray, toTrackDurations } from "./utils/customModelEditorUtils";
+
+// dnd-kit does not take 0 as an id, the key of the first row
+const trackRowId = (key: React.Key) => `track-${key}`;
 
 type AudioLibraryPathInputProps = {
     audioId: string;
@@ -106,6 +123,10 @@ export const CustomModelForm: React.FC<CustomModelFormProps> = ({
     // as saved: by position, without trailing empty rows
     const trackNames = toTrackArray((Form.useWatch("tracks", form) || []).map((row) => row?.track));
     const fileTrackCount = fileTrackSeconds?.length ?? 0;
+    const trackSensors = useSensors(
+        useSensor(PointerSensor, { activationConstraint: { distance: 6 } }),
+        useSensor(KeyboardSensor, { coordinateGetter: sortableKeyboardCoordinates }),
+    );
     const fileTrackDurations = toTrackDurations(fileTrackSeconds ?? [], fileLengthSeconds);
     const trackCountMismatch =
         fileTrackCount > 0 && trackNames.length > 0 && trackNames.length !== fileTrackCount;
@@ -469,7 +490,7 @@ export const CustomModelForm: React.FC<CustomModelFormProps> = ({
             label: t("tonies.customEditor.sections.tracks"),
             children: (
                 <Form.List name="tracks">
-                    {(fields, { add, remove }) => (
+                    {(fields, { add, remove, move }) => (
                         <div
                             style={{
                                 border: areTracksChanged
@@ -506,51 +527,61 @@ export const CustomModelForm: React.FC<CustomModelFormProps> = ({
                                     }
                                 />
                             )}
-                            {fields.map(({ key, name, ...restField }, idx) => (
-                                <Row key={key} gutter={[12, 0]} style={{ marginTop: 8 }}>
-                                    {fileTrackCount > 0 && idx === fileTrackCount && (
-                                        <Col span={24} style={{ marginBottom: 8 }}>
-                                            <Typography.Text type="secondary">
-                                                {t("tonies.customEditor.tracks.notInFile")}
-                                            </Typography.Text>
-                                        </Col>
-                                    )}
-                                    <Col xs={24} md={22}>
-                                        <Form.Item
-                                            {...restField}
-                                            name={[name, "track"]}
-                                            label={
-                                                idx === 0
-                                                    ? t("tonies.addNewCustomTonieModal.track")
-                                                    : ""
-                                            }
-                                        >
-                                            <Input
+                            {fields.length > 0 && (
+                                <div>{t("tonies.addNewCustomTonieModal.track")}</div>
+                            )}
+                            <DndContext
+                                sensors={trackSensors}
+                                collisionDetection={closestCenter}
+                                onDragEnd={({ active, over }) => {
+                                    const from = fields.findIndex(
+                                        (f) => trackRowId(f.key) === active.id,
+                                    );
+                                    const to = fields.findIndex(
+                                        (f) => trackRowId(f.key) === over?.id,
+                                    );
+                                    if (from >= 0 && to >= 0 && from !== to) move(from, to);
+                                }}
+                            >
+                                <SortableContext
+                                    items={fields.map((f) => trackRowId(f.key))}
+                                    strategy={verticalListSortingStrategy}
+                                >
+                                    {fields.map(({ key, name, ...restField }, idx) => (
+                                        <React.Fragment key={key}>
+                                            {fileTrackCount > 0 && idx === fileTrackCount && (
+                                                <Typography.Text type="secondary">
+                                                    {t("tonies.customEditor.tracks.notInFile")}
+                                                </Typography.Text>
+                                            )}
+                                            <SortableTrackRow
+                                                id={trackRowId(key)}
                                                 disabled={disablePerFieldInMultiSelect.tracks}
-                                                style={changedInputStyle(areTracksChanged)}
-                                                prefix={
-                                                    idx < fileTrackCount ? (
-                                                        <Typography.Text type="secondary">
-                                                            {fileTrackDurations[idx] !== undefined
-                                                                ? `${idx + 1} · ${formatTrackTime(fileTrackDurations[idx]!)}`
-                                                                : idx + 1}
-                                                        </Typography.Text>
-                                                    ) : undefined
-                                                }
-                                            />
-                                        </Form.Item>
-                                    </Col>
-                                    <Col xs={24} md={2}>
-                                        <Button
-                                            disabled={disablePerFieldInMultiSelect.tracks}
-                                            style={{ marginTop: idx === 0 ? 30 : 0 }}
-                                            onClick={() => remove(name)}
-                                        >
-                                            -
-                                        </Button>
-                                    </Col>
-                                </Row>
-                            ))}
+                                                onRemove={() => remove(name)}
+                                            >
+                                                <Form.Item {...restField} name={[name, "track"]}>
+                                                    <Input
+                                                        disabled={
+                                                            disablePerFieldInMultiSelect.tracks
+                                                        }
+                                                        style={changedInputStyle(areTracksChanged)}
+                                                        prefix={
+                                                            idx < fileTrackCount ? (
+                                                                <Typography.Text type="secondary">
+                                                                    {fileTrackDurations[idx] !==
+                                                                    undefined
+                                                                        ? `${idx + 1} · ${formatTrackTime(fileTrackDurations[idx]!)}`
+                                                                        : idx + 1}
+                                                                </Typography.Text>
+                                                            ) : undefined
+                                                        }
+                                                    />
+                                                </Form.Item>
+                                            </SortableTrackRow>
+                                        </React.Fragment>
+                                    ))}
+                                </SortableContext>
+                            </DndContext>
                             <Button
                                 disabled={disablePerFieldInMultiSelect.tracks}
                                 type="dashed"

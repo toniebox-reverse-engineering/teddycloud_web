@@ -2098,6 +2098,7 @@
                 "fewerNamesTitle": "Les dernières pistes du fichier n'ont pas de nom",
                 "moreNamesDescription": "Les noms supplémentaires sont enregistrés et listés, mais n'ont pas de position dans le fichier. La fenêtre d'information ne peut alors pas sauter vers une piste précise.",
                 "moreNamesTitle": "Plus de noms que de pistes dans le fichier ({{tracks}})",
+                "move": "Glisser pour modifier l'ordre",
                 "notInFile": "Noms supplémentaires sans piste dans le fichier :"
             },
             "unsaved": "{{count}} modification(s) non enregistrée(s)",
