@@ -300,7 +300,7 @@
             "question": "Wie kann ich ein Update eines Tonies nach der Zuweisung neuer Inhalte in TeddyCloud erzwingen?"
         },
         {
-            "answer": "Verwende das Audioencoder-Tool und füge bis zu 99 Audiodateien hinzu. Jede Datei wird in der erstellten TAF-Datei einem eigenen Track zugewiesen.",
+            "answer": "Verwende das Audioencoder-Tool und füge bis zu 99 Audiodateien hinzu. Jede Datei wird in der erstellten TAF-Datei einem eigenen Track zugewiesen. Beim Encoding auf dem Server kann eine Datei auch den Track der vorherigen Datei fortsetzen, und die Kapitel einer Datei können zu Tracks werden.",
             "question": "Wie kann ich eine Multi-Track-TAF-Datei erstellen?"
         },
         {
@@ -2149,10 +2149,12 @@
         "encoder": {
             "browserEncodingInProgress": "Audio-Dateien werden im Browser encodiert...",
             "browserSideEncoding": "Encoding im Browser",
+            "chaptersAsTracks": "Kapitel der Datei als Tracks verwenden",
             "clearList": "Liste leeren",
             "encode": "Konvertieren",
             "encoding": "Kodierung",
             "filename": "Dateiname",
+            "joinWithPrevious": "Track der vorherigen Datei fortsetzen",
             "loading": "Laden...",
             "loadingWasmEncoder": "WASM-Encoder wird geladen...",
             "maxFiles": "Du kannst nur maximal {{maxFiles}} Dateien hinzufügen.",

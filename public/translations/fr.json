@@ -300,7 +300,7 @@
             "question": "Comment forcer une mise à jour d'un Tonie après avoir attribué du nouveau contenu dans TeddyCloud ?"
         },
         {
-            "answer": "Utilisez l'outil Audioencoder et ajoutez jusqu'à 99 fichiers audio. Chaque fichier se verra attribuer sa propre piste dans le fichier TAF créé.",
+            "answer": "Utilisez l'outil Audioencoder et ajoutez jusqu'à 99 fichiers audio. Chaque fichier se verra attribuer sa propre piste dans le fichier TAF créé. Avec l'encodage côté serveur, un fichier peut aussi continuer la piste du fichier précédent, et les chapitres d'un fichier peuvent devenir des pistes.",
             "question": "Comment créer un fichier TAF multi-pistes ?"
         },
         {
@@ -2149,10 +2149,12 @@
         "encoder": {
             "browserEncodingInProgress": "Encodage des fichiers audio dans le navigateur...",
             "browserSideEncoding": "Encodage côté navigateur",
+            "chaptersAsTracks": "Utiliser les chapitres du fichier comme pistes",
             "clearList": "Vider la liste",
             "encode": "Encodage",
             "encoding": "Encodage",
             "filename": "Nom du fichier",
+            "joinWithPrevious": "Continuer la piste du fichier précédent",
             "loading": "Chargement...",
             "loadingWasmEncoder": "Chargement de l'encodeur WASM...",
             "maxFiles": "Vous ne pouvez ajouter que jusqu'à {{maxFiles}} fichiers.",

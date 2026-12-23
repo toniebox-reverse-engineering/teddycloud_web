@@ -3,6 +3,7 @@ export const ffmpegSupportedExtensions = [
     ".mp3",
     ".aac",
     ".m4a",
+    ".m4b",
     ".wav",
     ".flac",
     ".ogg",
