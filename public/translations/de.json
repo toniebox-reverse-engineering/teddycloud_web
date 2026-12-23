@@ -300,7 +300,7 @@
             "question": "Wie kann ich ein Update eines Tonies nach der Zuweisung neuer Inhalte in TeddyCloud erzwingen?"
         },
         {
-            "answer": "Verwende das Audioencoder-Tool und füge bis zu 99 Audiodateien hinzu. Jede Datei wird in der erstellten TAF-Datei einem eigenen Track zugewiesen. Beim Encoding auf dem Server kann eine Datei auch den Track der vorherigen Datei fortsetzen, und die Kapitel einer Datei können zu Tracks werden.",
+            "answer": "Verwende das Audioencoder-Tool und füge bis zu 99 Audiodateien hinzu. Jede Datei wird in der erstellten TAF-Datei einem eigenen Track zugewiesen. Beim Encoding auf dem Server kann eine Datei auch den Track der vorherigen Datei fortsetzen, und die Kapitel einer Datei können zu Tracks werden. Innerhalb einer Datei können weitere Tracks beginnen, zu Zeiten, die du für sie eingibst.",
             "question": "Wie kann ich eine Multi-Track-TAF-Datei erstellen?"
         },
         {
@@ -2166,6 +2166,9 @@
             "serverSideEncoding": "Encoding auf dem Server",
             "sortAlphabeticallyLiteral": "Alphabetisch sortieren (lexikografisch)",
             "sortAlphabeticallyNatural": "Alphabetisch sortieren (mit Zahlenreihenfolge)",
+            "splitInside": "Weitere Tracks innerhalb der Datei beginnen",
+            "splitInvalid": "Zeiten als Minuten:Sekunden wie 5:30, durch Kommas getrennt",
+            "splitPlaceholder": "Track-Anfänge, z. B. 5:30, 12:00, 1:02:15",
             "targetDirectory": "Zielpfad auswählen",
             "title": "Audio Encoder",
             "tooManyFilesError": "Zu viele Dateien!",

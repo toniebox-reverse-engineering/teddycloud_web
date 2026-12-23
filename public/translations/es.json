@@ -300,7 +300,7 @@
             "question": "¿Cómo puedo forzar una actualización de un Tonie después de asignar nuevo contenido en TeddyCloud?"
         },
         {
-            "answer": "Usa la herramienta Audioencoder y agrega hasta 99 archivos de audio. Cada archivo se asignará a su propia pista en el archivo TAF creado. Con la codificación en el servidor, un archivo también puede continuar la pista del archivo anterior, y los capítulos de un archivo pueden convertirse en pistas.",
+            "answer": "Usa la herramienta Audioencoder y agrega hasta 99 archivos de audio. Cada archivo se asignará a su propia pista en el archivo TAF creado. Con la codificación en el servidor, un archivo también puede continuar la pista del archivo anterior, y los capítulos de un archivo pueden convertirse en pistas. Dentro de un archivo pueden empezar más pistas, en los tiempos que indiques para él.",
             "question": "¿Cómo puedo crear un archivo TAF de varias pistas?"
         },
         {
@@ -2166,6 +2166,9 @@
             "serverSideEncoding": "Codificación en el servidor",
             "sortAlphabeticallyLiteral": "Ordenar alfabéticamente (lexicográfico)",
             "sortAlphabeticallyNatural": "Ordenar alfabéticamente (orden numérico)",
+            "splitInside": "Empezar más pistas dentro del archivo",
+            "splitInvalid": "Tiempos como minutos:segundos, por ejemplo 5:30, separados por comas",
+            "splitPlaceholder": "Inicios de pista, p. ej. 5:30, 12:00, 1:02:15",
             "targetDirectory": "Elegir directorio de destino",
             "title": "Codificador de audio",
             "tooManyFilesError": "¡Demasiados archivos!",

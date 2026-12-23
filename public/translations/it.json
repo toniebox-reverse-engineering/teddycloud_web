@@ -300,7 +300,7 @@
             "question": "Come posso forzare l'aggiornamento di un Tonie dopo aver assegnato nuovi contenuti in TeddyCloud?"
         },
         {
-            "answer": "Usa lo strumento Audioencoder e aggiungi fino a 99 file audio. A ogni file verrà assegnata una traccia separata nel file TAF creato. Con la codifica lato server, un file può anche continuare la traccia del file precedente, e i capitoli di un file possono diventare tracce.",
+            "answer": "Usa lo strumento Audioencoder e aggiungi fino a 99 file audio. A ogni file verrà assegnata una traccia separata nel file TAF creato. Con la codifica lato server, un file può anche continuare la traccia del file precedente, e i capitoli di un file possono diventare tracce. All'interno di un file possono iniziare altre tracce, ai tempi che indichi per esso.",
             "question": "Come posso creare un file TAF multitraccia?"
         },
         {
@@ -2166,6 +2166,9 @@
             "serverSideEncoding": "Codifica lato server",
             "sortAlphabeticallyLiteral": "Ordina alfabeticamente (lessicografico)",
             "sortAlphabeticallyNatural": "Ordina alfabeticamente (ordine numerico)",
+            "splitInside": "Inizia altre tracce all'interno del file",
+            "splitInvalid": "Tempi in minuti:secondi, ad esempio 5:30, separati da virgole",
+            "splitPlaceholder": "Inizi delle tracce, ad es. 5:30, 12:00, 1:02:15",
             "targetDirectory": "Scegli directory di destinazione",
             "title": "Codificatore audio",
             "tooManyFilesError": "Troppi file!",

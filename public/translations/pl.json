@@ -300,7 +300,7 @@
             "question": "Jak wymusić aktualizację Tonie po przypisaniu nowej zawartości w TeddyCloud?"
         },
         {
-            "answer": "Użyj narzędzia Audioencoder i dodaj do 99 plików audio. Każdemu plikowi zostanie przypisana osobna ścieżka w utworzonym pliku TAF. Przy kodowaniu po stronie serwera plik może też kontynuować ścieżkę poprzedniego pliku, a rozdziały pliku mogą stać się ścieżkami.",
+            "answer": "Użyj narzędzia Audioencoder i dodaj do 99 plików audio. Każdemu plikowi zostanie przypisana osobna ścieżka w utworzonym pliku TAF. Przy kodowaniu po stronie serwera plik może też kontynuować ścieżkę poprzedniego pliku, a rozdziały pliku mogą stać się ścieżkami. Wewnątrz pliku mogą zaczynać się kolejne ścieżki, w czasach, które dla niego podasz.",
             "question": "Jak utworzyć wielościeżkowy plik TAF?"
         },
         {
@@ -2166,6 +2166,9 @@
             "serverSideEncoding": "Kodowanie po stronie serwera",
             "sortAlphabeticallyLiteral": "Sortuj alfabetycznie (leksykograficznie)",
             "sortAlphabeticallyNatural": "Sortuj alfabetycznie (kolejność numeryczna)",
+            "splitInside": "Rozpocznij kolejne ścieżki wewnątrz pliku",
+            "splitInvalid": "Czasy jako minuty:sekundy, np. 5:30, oddzielone przecinkami",
+            "splitPlaceholder": "Początki ścieżek, np. 5:30, 12:00, 1:02:15",
             "targetDirectory": "Wybierz katalog docelowy",
             "title": "Koder audio",
             "tooManyFilesError": "Zbyt wiele plików!",

@@ -19,6 +19,7 @@ import {
     InboxOutlined,
     LinkOutlined,
     OrderedListOutlined,
+    ScissorOutlined,
 } from "@ant-design/icons";
 import { DndContext } from "@dnd-kit/core";
 import { MAX_FILES } from "../../../constants/numbers";
@@ -40,6 +41,8 @@ export const Encoder: React.FC = () => {
         fileList,
         joinedFiles,
         chapterFiles,
+        splitFiles,
+        hasInvalidSplit,
         uploading,
         processing,
         tafFilename,
@@ -54,6 +57,8 @@ export const Encoder: React.FC = () => {
         clearFileList,
         toggleJoin,
         toggleChapters,
+        toggleSplit,
+        changeSplit,
         handleFileNameInputChange,
         handleUpload,
         handleWasmUpload,
@@ -112,6 +117,7 @@ export const Encoder: React.FC = () => {
         chapters:
             !useFrontendEncoding &&
             fileList.some(({ name }) => !name.toLowerCase().endsWith(".taf")),
+        split: !useFrontendEncoding && fileList.length > 0,
     };
 
     return (
@@ -140,8 +146,11 @@ export const Encoder: React.FC = () => {
                                             : {
                                                   joined: joinedFiles.includes(file.uid),
                                                   chapters: chapterFiles.includes(file.uid),
+                                                  split: splitFiles[file.uid],
                                                   onToggleJoin: toggleJoin,
                                                   onToggleChapters: toggleChapters,
+                                                  onToggleSplit: toggleSplit,
+                                                  onChangeSplit: changeSplit,
                                               }
                                     }
                                 />
@@ -162,7 +171,7 @@ export const Encoder: React.FC = () => {
 
                 {fileList.length > 0 ? (
                     <>
-                        {tracksHint.join || tracksHint.chapters ? (
+                        {tracksHint.join || tracksHint.chapters || tracksHint.split ? (
                             // the buttons only have a tooltip, which a touch screen does not show;
                             // a screen reader already gets the same words from the buttons
                             <Typography.Text type="secondary" aria-hidden>
@@ -175,6 +184,11 @@ export const Encoder: React.FC = () => {
                                     <div>
                                         <OrderedListOutlined />{" "}
                                         {t("tonies.encoder.chaptersAsTracks")}
+                                    </div>
+                                )}
+                                {tracksHint.split && (
+                                    <div>
+                                        <ScissorOutlined /> {t("tonies.encoder.splitInside")}
                                     </div>
                                 )}
                             </Typography.Text>
@@ -318,7 +332,8 @@ export const Encoder: React.FC = () => {
                                         disabled={
                                             fileList.length === 0 ||
                                             tafFilename === "" ||
-                                            hasInvalidChars
+                                            hasInvalidChars ||
+                                            (!useFrontendEncoding && hasInvalidSplit)
                                         }
                                         loading={uploading || processing}
                                     >

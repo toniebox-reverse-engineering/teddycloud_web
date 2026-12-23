@@ -300,7 +300,7 @@
             "question": "How can I force an update of a Tonie after assigning new content in TeddyCloud?"
         },
         {
-            "answer": "Use the Audioencoder tool and add up to 99 audio files. Each file will be assigned its own track in the created TAF file. With server-side encoding, a file can also continue the track of the previous file, and the chapters of a file can become tracks.",
+            "answer": "Use the Audioencoder tool and add up to 99 audio files. Each file will be assigned its own track in the created TAF file. With server-side encoding, a file can also continue the track of the previous file, and the chapters of a file can become tracks. More tracks can start inside a file, at times you enter for it.",
             "question": "How can I create a multi-track TAF file?"
         },
         {
@@ -2166,6 +2166,9 @@
             "serverSideEncoding": "Server-side encoding",
             "sortAlphabeticallyLiteral": "Sort alphabetically (lexicographical)",
             "sortAlphabeticallyNatural": "Sort alphabetically (numeric order)",
+            "splitInside": "Start more tracks inside the file",
+            "splitInvalid": "Times as minutes:seconds like 5:30, separated by commas",
+            "splitPlaceholder": "Track starts, e.g. 5:30, 12:00, 1:02:15",
             "targetDirectory": "Choose target directory",
             "title": "Audio Encoder",
             "tooManyFilesError": "Too many files!",
