@@ -26,10 +26,9 @@ describe("encodeOnServer", () => {
         encodeOnServer(api, files, "/dir/a & b.taf", onUpload, onEncode);
 
     const uploads = ["dirCreate TMP", "fileUpload 1.mp3", "fileUpload 2.mp3", "fileUpload 3"];
-    const encoding = [
-        "fileDelete /dir/a & b.taf",
-        "fileEncode source=TMP/1.mp3&source=TMP/2.mp3&source=TMP/3&target=/dir/a & b.taf",
-    ];
+    const encodeCall = "fileEncode source=TMP/1.mp3&source=TMP/2.mp3&source=TMP/3&target=";
+    const encoding = [`${encodeCall}/dir/a & b.taf`];
+    const replacement = "TMP/new_a & b.taf";
     const cleanup = [
         "fileDelete TMP/1.mp3",
         "fileDelete TMP/2.mp3",
@@ -74,5 +73,59 @@ describe("encodeOnServer", () => {
 
         await expect(encode()).rejects.toThrow();
         expect(calls).toEqual([...uploads, ...encoding]);
+    });
+
+    describe("with a TAF that exists", () => {
+        const exists = "File /library/dir/a & b.taf already exists!\r\n";
+        const encodingBeside = [...encoding, `${encodeCall}${replacement}`];
+        // the first call finds the old TAF, the second one encodes beside it
+        const answerEncode = (second: () => Response | Promise<Response>) => {
+            let count = 0;
+            answers.fileEncode = (() =>
+                count++ === 0 ? new Response(exists, { status: 500 }) : second()) as () => Response;
+        };
+
+        it("replaces it when the new one is complete", async () => {
+            answerEncode(() => new Response("OK"));
+            await encode();
+
+            expect(calls).toEqual([
+                ...uploads,
+                ...encodingBeside,
+                "fileDelete /dir/a & b.taf",
+                `fileMove source=${replacement}&target=/dir/a & b.taf`,
+                ...cleanup,
+            ]);
+        });
+
+        it("keeps it when the encoding fails", async () => {
+            answerEncode(() => new Response("ffmpeg_convert failed", { status: 500 }));
+
+            await expect(encode()).rejects.toThrow("ffmpeg_convert failed");
+            expect(calls).toEqual([
+                ...uploads,
+                ...encodingBeside,
+                ...cleanup.slice(0, 3),
+                `fileDelete ${replacement}`,
+                cleanup[3],
+            ]);
+        });
+
+        it("keeps it when the connection is lost", async () => {
+            answerEncode(() => Promise.reject(new Error("Load failed")));
+
+            await expect(encode()).rejects.toThrow("Load failed");
+            expect(calls).toEqual([...uploads, ...encodingBeside]);
+        });
+
+        it("keeps the new one when it cannot be moved", async () => {
+            answerEncode(() => new Response("OK"));
+            answers.fileMove = () => new Response("Error moving file", { status: 500 });
+
+            await expect(encode()).rejects.toThrow("Error moving file");
+            expect(calls.filter((call) => call.startsWith("fileDelete"))).toEqual([
+                "fileDelete /dir/a & b.taf",
+            ]);
+        });
     });
 });

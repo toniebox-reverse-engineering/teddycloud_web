@@ -8,6 +8,9 @@ const LIBRARY = "special=library";
 /** Errors of a proxy in front of TeddyCloud that gave up waiting. */
 const PROXY_ERRORS = [502, 503, 504];
 
+/** The server does not encode to a file that exists, it says so before it starts. */
+const ALREADY_EXISTS = /^File .* already exists!$/;
+
 const check = async (response: Response) => {
     if (!response.ok) {
         throw new Error((await response.text()).trim() || `HTTP ${response.status}`);
@@ -18,6 +21,8 @@ const check = async (response: Response) => {
  * Uploads the files as they are and lets TeddyCloud encode them to the TAF `target` in the library.
  * Decoding them in the browser takes more than 50 MB of memory per minute of stereo audio, too much
  * for long files on a phone.
+ *
+ * A TAF that exists stays until the new one is complete.
  */
 export const encodeOnServer = async (
     api: Api,
@@ -28,7 +33,7 @@ export const encodeOnServer = async (
 ): Promise<void> => {
     const directory = `/encoder_upload_${generateUUID()}`;
     const uploaded: string[] = [];
-    let inUse = false;
+    let inUse = false; // the directory still has something that is needed
 
     await check(await api.apiPostTeddyCloudRaw(`/api/dirCreate?${LIBRARY}`, directory));
     try {
@@ -48,18 +53,39 @@ export const encodeOnServer = async (
             );
         }
 
+        const sources = uploaded.map((path) => `source=${encodeURIComponent(path)}`);
+        const encodeTo = async (path: string) => {
+            // without an answer, e.g. as the phone went to sleep, the server still encodes the files
+            inUse = true;
+            const response = await api.apiPostTeddyCloudRaw(
+                `/api/fileEncode?${LIBRARY}`,
+                [...sources, `target=${encodeURIComponent(path)}`].join("&"),
+            );
+            inUse = PROXY_ERRORS.includes(response.status);
+            await check(response);
+        };
+
         onEncode();
-        // the server does not encode to a file that exists
-        await api.apiPostTeddyCloudRaw(`/api/fileDelete?${LIBRARY}`, target);
-        const body = [
-            ...uploaded.map((path) => `source=${encodeURIComponent(path)}`),
-            `target=${encodeURIComponent(target)}`,
-        ].join("&");
-        // without an answer, e.g. as the phone went to sleep, the server still encodes the files
-        inUse = true;
-        const response = await api.apiPostTeddyCloudRaw(`/api/fileEncode?${LIBRARY}`, body);
-        inUse = PROXY_ERRORS.includes(response.status);
-        await check(response);
+        try {
+            await encodeTo(target);
+        } catch (error) {
+            if (!(error instanceof Error && ALREADY_EXISTS.test(error.message))) throw error;
+
+            const encoded = `${directory}/new_${target.split("/").pop()}`;
+            uploaded.push(encoded);
+            await encodeTo(encoded);
+            await check(await api.apiPostTeddyCloudRaw(`/api/fileDelete?${LIBRARY}`, target));
+            // from here on it is the only one, so keep it if it cannot be moved
+            inUse = true;
+            await check(
+                await api.apiPostTeddyCloudRaw(
+                    `/api/fileMove?${LIBRARY}`,
+                    `source=${encodeURIComponent(encoded)}&target=${encodeURIComponent(target)}`,
+                ),
+            );
+            uploaded.pop();
+            inUse = false;
+        }
     } finally {
         if (!inUse) {
             await removeUploads(api, directory, uploaded);
