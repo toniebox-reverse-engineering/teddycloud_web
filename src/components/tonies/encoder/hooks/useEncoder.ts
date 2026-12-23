@@ -10,7 +10,11 @@ import { MAX_FILES } from "../../../../constants/numbers";
 import { useTeddyCloud } from "../../../../provider/TeddyCloudProvider";
 import { NotificationTypeEnum } from "../../../../types/teddyCloudNotificationTypes";
 import { MyUploadFile } from "../../../../utils/audio/audioEncoder";
-import { encodeOnServer } from "../../../../utils/audio/serverEncoder";
+import {
+    encodeTracks,
+    encodeOnServer,
+    parseTrackStarts,
+} from "../../../../utils/audio/serverEncoder";
 import {
     isInputValid,
     INVALID_NAME_CHARS_DISPLAY as invalidCharactersAsString,
@@ -40,6 +44,11 @@ export const useEncoder = () => {
     const [uploading, setUploading] = useState(false);
     const [processing, setProcessing] = useState(false);
     const [tafFilename, setTafFilename] = useState("");
+    // by uid, so a file keeps its choice when the list is sorted
+    const [joinedFiles, setJoinedFiles] = useState<string[]>([]);
+    const [chapterFiles, setChapterFiles] = useState<string[]>([]);
+    // the track starts typed for a file, as text; a file is in here while its field is open
+    const [splitFiles, setSplitFiles] = useState<Record<string, string>>({});
 
     const [isCreateDirectoryModalOpen, setCreateDirectoryModalOpen] = useState(false);
     const [createDirectoryPath, setCreateDirectoryPath] = useState<string>("");
@@ -200,6 +209,21 @@ export const useEncoder = () => {
         setFileList([]);
     };
 
+    const toggle = (uid: string) => (prev: string[]) =>
+        prev.includes(uid) ? prev.filter((other) => other !== uid) : [...prev, uid];
+
+    const toggleJoin = (file: MyUploadFile) => setJoinedFiles(toggle(file.uid));
+    const toggleChapters = (file: MyUploadFile) => setChapterFiles(toggle(file.uid));
+    const toggleSplit = ({ uid }: MyUploadFile) =>
+        setSplitFiles(({ [uid]: text, ...others }) =>
+            text === undefined ? { ...others, [uid]: "" } : others,
+        );
+    const changeSplit = ({ uid }: MyUploadFile, text: string) =>
+        setSplitFiles((prev) => ({ ...prev, [uid]: text }));
+    const hasInvalidSplit = fileList.some(
+        ({ uid }) => parseTrackStarts(splitFiles[uid] ?? "") === undefined,
+    );
+
     // -------------------------------------------------
     // CreateDirectoryModal-Handling
     // -------------------------------------------------
@@ -232,10 +256,12 @@ export const useEncoder = () => {
         setUploading(true);
         const key = "encoding-" + tafFilename + ".taf";
 
+        const sources = fileList.filter(({ file }) => file);
+
         try {
             await encodeOnServer(
                 api,
-                fileList.flatMap(({ file }) => (file ? [file] : [])),
+                sources.flatMap(({ file }) => (file ? [file] : [])),
                 `${getPathFromNodeId(treeNodeId)}/${tafFilename}.taf`,
                 (file) =>
                     addLoadingNotification(
@@ -251,6 +277,11 @@ export const useEncoder = () => {
                         t("tonies.encoder.processingDetails", { file: tafFilename + ".taf" }),
                     );
                 },
+                encodeTracks(sources, {
+                    joined: joinedFiles,
+                    chapters: chapterFiles,
+                    splits: splitFiles,
+                }),
             );
             closeLoadingNotification(key);
             addNotification(
@@ -374,6 +405,10 @@ export const useEncoder = () => {
     return {
         // State
         fileList,
+        joinedFiles,
+        chapterFiles,
+        splitFiles,
+        hasInvalidSplit,
         uploading,
         processing,
         tafFilename,
@@ -389,6 +424,10 @@ export const useEncoder = () => {
         sortFileListAlphabeticallyLiteral,
         sortFileListAlphabeticallyNatural,
         clearFileList,
+        toggleJoin,
+        toggleChapters,
+        toggleSplit,
+        changeSplit,
         openCreateDirectoryModal,
         closeCreateDirectoryModal,
         setCreateDirectoryPath,

@@ -1,8 +1,26 @@
 import React from "react";
-import { Button, Divider, Dropdown, Input, Space, Switch, Tooltip, Upload, theme } from "antd";
+import {
+    Button,
+    Divider,
+    Dropdown,
+    Input,
+    Space,
+    Switch,
+    Tooltip,
+    Typography,
+    Upload,
+    theme,
+} from "antd";
 import { useTranslation } from "react-i18next";
 import { SortableContext, verticalListSortingStrategy } from "@dnd-kit/sortable";
-import { EllipsisOutlined, FolderAddOutlined, InboxOutlined } from "@ant-design/icons";
+import {
+    EllipsisOutlined,
+    FolderAddOutlined,
+    InboxOutlined,
+    LinkOutlined,
+    OrderedListOutlined,
+    ScissorOutlined,
+} from "@ant-design/icons";
 import { DndContext } from "@dnd-kit/core";
 import { MAX_FILES } from "../../../constants/numbers";
 import { MyUploadFile } from "../../../utils/audio/audioEncoder";
@@ -21,6 +39,10 @@ export const Encoder: React.FC = () => {
 
     const {
         fileList,
+        joinedFiles,
+        chapterFiles,
+        splitFiles,
+        hasInvalidSplit,
         uploading,
         processing,
         tafFilename,
@@ -33,6 +55,10 @@ export const Encoder: React.FC = () => {
         sortFileListAlphabeticallyLiteral,
         sortFileListAlphabeticallyNatural,
         clearFileList,
+        toggleJoin,
+        toggleChapters,
+        toggleSplit,
+        changeSplit,
         handleFileNameInputChange,
         handleUpload,
         handleWasmUpload,
@@ -85,6 +111,15 @@ export const Encoder: React.FC = () => {
         },
     ];
 
+    // which of the buttons for tracks are on the page, see DraggableUploadListItem
+    const tracksHint = {
+        join: !useFrontendEncoding && fileList.length > 1,
+        chapters:
+            !useFrontendEncoding &&
+            fileList.some(({ name }) => !name.toLowerCase().endsWith(".taf")),
+        split: !useFrontendEncoding && fileList.length > 0,
+    };
+
     return (
         <>
             <Space orientation="vertical" style={{ display: "flex" }}>
@@ -104,6 +139,20 @@ export const Encoder: React.FC = () => {
                                     file={file as MyUploadFile}
                                     onRemove={onRemoveUpload}
                                     disabled={uploading}
+                                    tracks={
+                                        // only the server knows how to do this
+                                        useFrontendEncoding
+                                            ? undefined
+                                            : {
+                                                  joined: joinedFiles.includes(file.uid),
+                                                  chapters: chapterFiles.includes(file.uid),
+                                                  split: splitFiles[file.uid],
+                                                  onToggleJoin: toggleJoin,
+                                                  onToggleChapters: toggleChapters,
+                                                  onToggleSplit: toggleSplit,
+                                                  onChangeSplit: changeSplit,
+                                              }
+                                    }
                                 />
                             )}
                         >
@@ -122,6 +171,28 @@ export const Encoder: React.FC = () => {
 
                 {fileList.length > 0 ? (
                     <>
+                        {tracksHint.join || tracksHint.chapters || tracksHint.split ? (
+                            // the buttons only have a tooltip, which a touch screen does not show;
+                            // a screen reader already gets the same words from the buttons
+                            <Typography.Text type="secondary" aria-hidden>
+                                {tracksHint.join && (
+                                    <div>
+                                        <LinkOutlined /> {t("tonies.encoder.joinWithPrevious")}
+                                    </div>
+                                )}
+                                {tracksHint.chapters && (
+                                    <div>
+                                        <OrderedListOutlined />{" "}
+                                        {t("tonies.encoder.chaptersAsTracks")}
+                                    </div>
+                                )}
+                                {tracksHint.split && (
+                                    <div>
+                                        <ScissorOutlined /> {t("tonies.encoder.splitInside")}
+                                    </div>
+                                )}
+                            </Typography.Text>
+                        ) : null}
                         <Space
                             orientation="horizontal"
                             style={{
@@ -261,7 +332,8 @@ export const Encoder: React.FC = () => {
                                         disabled={
                                             fileList.length === 0 ||
                                             tafFilename === "" ||
-                                            hasInvalidChars
+                                            hasInvalidChars ||
+                                            (!useFrontendEncoding && hasInvalidSplit)
                                         }
                                         loading={uploading || processing}
                                     >

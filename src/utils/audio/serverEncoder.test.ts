@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import { encodeOnServer } from "./serverEncoder";
+import { encodeOnServer, encodeTracks, parseTrackStarts } from "./serverEncoder";
 
 const DIRECTORY = /\/encoder_upload_[\w-]+/g;
 
@@ -49,6 +49,26 @@ describe("encodeOnServer", () => {
         expect(calls).toEqual([...uploads, ...encoding, ...cleanup]);
         expect(onUpload.mock.calls.flat()).toEqual(files);
         expect(onEncode).toHaveBeenCalledOnce();
+    });
+
+    it("says which files continue a track, have chapters or start tracks inside", async () => {
+        await encodeOnServer(api, files, "/dir/a & b.taf", vi.fn(), vi.fn(), {
+            join: [0, 2, 3],
+            chapters: [1, 7],
+            split: [
+                { source: 0, seconds: 330 },
+                { source: 2, seconds: 90 },
+                { source: 3, seconds: 5 },
+                { source: 1, seconds: 0 },
+                { source: 1, seconds: 1.5 },
+            ],
+        });
+
+        expect(calls).toEqual([
+            ...uploads,
+            `fileEncode source=TMP/1.mp3&source=TMP/2.mp3&source=TMP/3&join=2&chapters=1&split=0:330&split=2:90&target=/dir/a & b.taf`,
+            ...cleanup,
+        ]);
     });
 
     it("tells why the encoding failed and removes the files", async () => {
@@ -127,5 +147,117 @@ describe("encodeOnServer", () => {
                 "fileDelete /dir/a & b.taf",
             ]);
         });
+    });
+});
+
+describe("encodeTracks", () => {
+    const source = (uid: string, name = `${uid}.mp3`) => ({ uid, name });
+
+    it("counts in the order of the list, whatever the order of the choices", () => {
+        const sources = [source("c"), source("a"), source("d"), source("b")];
+        expect(encodeTracks(sources, { joined: ["b", "a"], chapters: ["d", "c"] })).toEqual({
+            join: [1, 3],
+            chapters: [0, 2],
+            split: [],
+        });
+    });
+
+    it("follows a file that moved, and forgets one that is gone", () => {
+        const before = [source("a"), source("b"), source("c")];
+        expect(encodeTracks(before, { joined: ["c"], chapters: ["b"] })).toEqual({
+            join: [2],
+            chapters: [1],
+            split: [],
+        });
+
+        const moved = [source("c"), source("a"), source("b")];
+        expect(encodeTracks(moved, { joined: ["c"], chapters: ["b"] })).toEqual({
+            join: [],
+            chapters: [2],
+            split: [],
+        });
+
+        const removed = [source("a"), source("c")];
+        expect(encodeTracks(removed, { joined: ["c"], chapters: ["b"] })).toEqual({
+            join: [1],
+            chapters: [],
+            split: [],
+        });
+    });
+
+    it("does not join the first file", () => {
+        expect(
+            encodeTracks([source("a"), source("b")], { joined: ["a", "b"], chapters: [] }),
+        ).toEqual({
+            join: [1],
+            chapters: [],
+            split: [],
+        });
+    });
+
+    it("does not ask for the chapters of a TAF", () => {
+        const sources = [source("a", "old.TAF"), source("b", "book.m4b")];
+        expect(encodeTracks(sources, { joined: [], chapters: ["a", "b"] })).toEqual({
+            join: [],
+            chapters: [1],
+            split: [],
+        });
+    });
+});
+
+describe("parseTrackStarts", () => {
+    it("reads minutes and hours", () => {
+        expect(parseTrackStarts("5:30")).toEqual([330]);
+        expect(parseTrackStarts("1:02:15")).toEqual([3735]);
+        expect(parseTrackStarts("90:00")).toEqual([5400]);
+        expect(parseTrackStarts("0:07")).toEqual([7]);
+    });
+
+    it("takes commas, semicolons and spaces, in any order, each time once", () => {
+        expect(parseTrackStarts(" 12:00, 5:30;1:30  5:30 ,")).toEqual([90, 330, 720]);
+    });
+
+    it("has nothing for no text and for the start of the file", () => {
+        expect(parseTrackStarts("")).toEqual([]);
+        expect(parseTrackStarts(" , ")).toEqual([]);
+        expect(parseTrackStarts("0:00, 0:00:00")).toEqual([]);
+    });
+
+    it("does not guess", () => {
+        // a number alone could be seconds or minutes
+        const unreadable = ["90", "5", "5:3o", "5.5", "5:30.5", "-5:00", "1:60", "1:5", "1:2:3:4"];
+        for (const text of [...unreadable, "5:", ":30", "5:300", "1e3:00", "５:30"]) {
+            expect(parseTrackStarts(text), text).toBeUndefined();
+        }
+        expect(parseTrackStarts("5:30, x")).toBeUndefined();
+    });
+
+    it("stays within what the server reads", () => {
+        expect(parseTrackStarts("277777:46:39")).toEqual([999999999]);
+        expect(parseTrackStarts("277777:46:40")).toBeUndefined();
+        expect(parseTrackStarts("1234567:00")).toBeUndefined();
+    });
+});
+
+describe("encodeTracks with track starts", () => {
+    it("puts them at the place of their file in the list", () => {
+        const sources = [
+            { uid: "b", name: "b.mp3" },
+            { uid: "a", name: "a.taf" },
+        ];
+        const splits = { a: "1:00, 0:30", b: "", gone: "5:00", c: "oops" };
+
+        expect(encodeTracks(sources, { joined: [], chapters: [], splits }).split).toEqual([
+            { source: 1, seconds: 30 },
+            { source: 1, seconds: 60 },
+        ]);
+    });
+
+    it("leaves out what cannot be read", () => {
+        const sources = [{ uid: "a", name: "a.mp3" }];
+
+        expect(
+            encodeTracks(sources, { joined: [], chapters: [], splits: { a: "1:00, x" } }).split,
+        ).toEqual([]);
     });
 });
