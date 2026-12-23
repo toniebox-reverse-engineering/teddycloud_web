@@ -17,6 +17,14 @@ const check = async (response: Response) => {
     }
 };
 
+/** Which of the files, counted from 0, do not simply start a track of their own. */
+export interface EncodeTracks {
+    /** files that continue the track of the file before them */
+    join?: number[];
+    /** files whose chapters become tracks */
+    chapters?: number[];
+}
+
 /**
  * Uploads the files as they are and lets TeddyCloud encode them to the TAF `target` in the library.
  * Decoding them in the browser takes more than 50 MB of memory per minute of stereo audio, too much
@@ -30,6 +38,7 @@ export const encodeOnServer = async (
     target: string,
     onUpload: (file: File) => void,
     onEncode: () => void,
+    tracks: EncodeTracks = {},
 ): Promise<void> => {
     const directory = `/encoder_upload_${generateUUID()}`;
     const uploaded: string[] = [];
@@ -54,12 +63,22 @@ export const encodeOnServer = async (
         }
 
         const sources = uploaded.map((path) => `source=${encodeURIComponent(path)}`);
+        // the first file has no file before it to continue
+        const join = (tracks.join ?? []).filter((index) => index > 0 && index < files.length);
+        const chapters = (tracks.chapters ?? []).filter(
+            (index) => index >= 0 && index < files.length,
+        );
+        const parameters = [
+            ...sources,
+            ...join.map((index) => `join=${index}`),
+            ...chapters.map((index) => `chapters=${index}`),
+        ];
         const encodeTo = async (path: string) => {
             // without an answer, e.g. as the phone went to sleep, the server still encodes the files
             inUse = true;
             const response = await api.apiPostTeddyCloudRaw(
                 `/api/fileEncode?${LIBRARY}`,
-                [...sources, `target=${encodeURIComponent(path)}`].join("&"),
+                [...parameters, `target=${encodeURIComponent(path)}`].join("&"),
             );
             inUse = PROXY_ERRORS.includes(response.status);
             await check(response);

@@ -2149,10 +2149,12 @@
         "encoder": {
             "browserEncodingInProgress": "Audio-Dateien werden im Browser encodiert...",
             "browserSideEncoding": "Encoding im Browser",
+            "chaptersAsTracks": "Kapitel der Datei als Tracks verwenden",
             "clearList": "Liste leeren",
             "encode": "Konvertieren",
             "encoding": "Kodierung",
             "filename": "Dateiname",
+            "joinWithPrevious": "Track der vorherigen Datei fortsetzen",
             "loading": "Laden...",
             "loadingWasmEncoder": "WASM-Encoder wird geladen...",
             "maxFiles": "Du kannst nur maximal {{maxFiles}} Dateien hinzufügen.",

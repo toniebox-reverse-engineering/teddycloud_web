@@ -21,6 +21,8 @@ export const Encoder: React.FC = () => {
 
     const {
         fileList,
+        joinedFiles,
+        chapterFiles,
         uploading,
         processing,
         tafFilename,
@@ -33,6 +35,8 @@ export const Encoder: React.FC = () => {
         sortFileListAlphabeticallyLiteral,
         sortFileListAlphabeticallyNatural,
         clearFileList,
+        toggleJoin,
+        toggleChapters,
         handleFileNameInputChange,
         handleUpload,
         handleWasmUpload,
@@ -104,6 +108,17 @@ export const Encoder: React.FC = () => {
                                     file={file as MyUploadFile}
                                     onRemove={onRemoveUpload}
                                     disabled={uploading}
+                                    tracks={
+                                        // only the server knows how to do this
+                                        useFrontendEncoding
+                                            ? undefined
+                                            : {
+                                                  joined: joinedFiles.includes(file.uid),
+                                                  chapters: chapterFiles.includes(file.uid),
+                                                  onToggleJoin: toggleJoin,
+                                                  onToggleChapters: toggleChapters,
+                                              }
+                                    }
                                 />
                             )}
                         >

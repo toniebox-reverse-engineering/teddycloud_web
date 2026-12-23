@@ -51,6 +51,19 @@ describe("encodeOnServer", () => {
         expect(onEncode).toHaveBeenCalledOnce();
     });
 
+    it("says which files continue a track and which have chapters", async () => {
+        await encodeOnServer(api, files, "/dir/a & b.taf", vi.fn(), vi.fn(), {
+            join: [0, 2, 3],
+            chapters: [1, 7],
+        });
+
+        expect(calls).toEqual([
+            ...uploads,
+            `fileEncode source=TMP/1.mp3&source=TMP/2.mp3&source=TMP/3&join=2&chapters=1&target=/dir/a & b.taf`,
+            ...cleanup,
+        ]);
+    });
+
     it("tells why the encoding failed and removes the files", async () => {
         answers.fileEncode = () => new Response("ffmpeg_convert failed\r\n", { status: 500 });
 

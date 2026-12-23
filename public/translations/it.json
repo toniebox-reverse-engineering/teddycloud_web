@@ -2149,10 +2149,12 @@
         "encoder": {
             "browserEncodingInProgress": "Codifica dei file audio nel browser...",
             "browserSideEncoding": "Codifica lato browser",
+            "chaptersAsTracks": "Usa i capitoli del file come tracce",
             "clearList": "Svuota elenco",
             "encode": "Codifica",
             "encoding": "Codifica",
             "filename": "Nome file",
+            "joinWithPrevious": "Continua la traccia del file precedente",
             "loading": "Caricamento...",
             "loadingWasmEncoder": "Caricamento del codificatore WASM...",
             "maxFiles": "Puoi aggiungere al massimo {{maxFiles}} file.",
