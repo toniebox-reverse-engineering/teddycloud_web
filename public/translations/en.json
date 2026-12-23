@@ -2098,6 +2098,7 @@
                 "fewerNamesTitle": "The last tracks of the file have no name",
                 "moreNamesDescription": "The additional names are saved and listed, but have no position in the file. The info dialog then cannot jump to single tracks.",
                 "moreNamesTitle": "More names than tracks in the file ({{tracks}})",
+                "move": "Drag to change the order",
                 "notInFile": "Additional names without a track in the file:"
             },
             "unsaved": "{{count}} unsaved change(s)",
