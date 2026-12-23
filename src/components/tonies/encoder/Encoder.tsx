@@ -1,8 +1,25 @@
 import React from "react";
-import { Button, Divider, Dropdown, Input, Space, Switch, Tooltip, Upload, theme } from "antd";
+import {
+    Button,
+    Divider,
+    Dropdown,
+    Input,
+    Space,
+    Switch,
+    Tooltip,
+    Typography,
+    Upload,
+    theme,
+} from "antd";
 import { useTranslation } from "react-i18next";
 import { SortableContext, verticalListSortingStrategy } from "@dnd-kit/sortable";
-import { EllipsisOutlined, FolderAddOutlined, InboxOutlined } from "@ant-design/icons";
+import {
+    EllipsisOutlined,
+    FolderAddOutlined,
+    InboxOutlined,
+    LinkOutlined,
+    OrderedListOutlined,
+} from "@ant-design/icons";
 import { DndContext } from "@dnd-kit/core";
 import { MAX_FILES } from "../../../constants/numbers";
 import { MyUploadFile } from "../../../utils/audio/audioEncoder";
@@ -89,6 +106,14 @@ export const Encoder: React.FC = () => {
         },
     ];
 
+    // which of the buttons for tracks are on the page, see DraggableUploadListItem
+    const tracksHint = {
+        join: !useFrontendEncoding && fileList.length > 1,
+        chapters:
+            !useFrontendEncoding &&
+            fileList.some(({ name }) => !name.toLowerCase().endsWith(".taf")),
+    };
+
     return (
         <>
             <Space orientation="vertical" style={{ display: "flex" }}>
@@ -137,6 +162,23 @@ export const Encoder: React.FC = () => {
 
                 {fileList.length > 0 ? (
                     <>
+                        {tracksHint.join || tracksHint.chapters ? (
+                            // the buttons only have a tooltip, which a touch screen does not show;
+                            // a screen reader already gets the same words from the buttons
+                            <Typography.Text type="secondary" aria-hidden>
+                                {tracksHint.join && (
+                                    <div>
+                                        <LinkOutlined /> {t("tonies.encoder.joinWithPrevious")}
+                                    </div>
+                                )}
+                                {tracksHint.chapters && (
+                                    <div>
+                                        <OrderedListOutlined />{" "}
+                                        {t("tonies.encoder.chaptersAsTracks")}
+                                    </div>
+                                )}
+                            </Typography.Text>
+                        ) : null}
                         <Space
                             orientation="horizontal"
                             style={{

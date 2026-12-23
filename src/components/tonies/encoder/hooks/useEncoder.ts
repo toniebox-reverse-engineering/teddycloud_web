@@ -10,7 +10,7 @@ import { MAX_FILES } from "../../../../constants/numbers";
 import { useTeddyCloud } from "../../../../provider/TeddyCloudProvider";
 import { NotificationTypeEnum } from "../../../../types/teddyCloudNotificationTypes";
 import { MyUploadFile } from "../../../../utils/audio/audioEncoder";
-import { encodeOnServer } from "../../../../utils/audio/serverEncoder";
+import { encodeTracks, encodeOnServer } from "../../../../utils/audio/serverEncoder";
 import {
     isInputValid,
     INVALID_NAME_CHARS_DISPLAY as invalidCharactersAsString,
@@ -242,12 +242,6 @@ export const useEncoder = () => {
         const key = "encoding-" + tafFilename + ".taf";
 
         const sources = fileList.filter(({ file }) => file);
-        const indexes = (uids: string[]) =>
-            sources.flatMap(({ uid }, index) => (uids.includes(uid) ? [index] : []));
-        // a TAF has no chapters the server could read
-        const chapters = indexes(chapterFiles).filter(
-            (index) => !sources[index].name.toLowerCase().endsWith(".taf"),
-        );
 
         try {
             await encodeOnServer(
@@ -268,7 +262,7 @@ export const useEncoder = () => {
                         t("tonies.encoder.processingDetails", { file: tafFilename + ".taf" }),
                     );
                 },
-                { join: indexes(joinedFiles), chapters },
+                encodeTracks(sources, { joined: joinedFiles, chapters: chapterFiles }),
             );
             closeLoadingNotification(key);
             addNotification(

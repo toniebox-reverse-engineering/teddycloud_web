@@ -26,6 +26,25 @@ export interface EncodeTracks {
 }
 
 /**
+ * Where the choices made per file end up in the list of files sent.
+ * The server counts the sources from 0, and the first one cannot be joined.
+ */
+export function encodeTracks(
+    sources: { uid: string; name: string }[],
+    { joined, chapters }: { joined: string[]; chapters: string[] },
+): EncodeTracks {
+    const indexes = (uids: string[]) =>
+        sources.flatMap(({ uid }, index) => (uids.includes(uid) ? [index] : []));
+    return {
+        join: indexes(joined).filter((index) => index > 0),
+        // a TAF has no chapters the server could read
+        chapters: indexes(chapters).filter(
+            (index) => !sources[index].name.toLowerCase().endsWith(".taf"),
+        ),
+    };
+}
+
+/**
  * Uploads the files as they are and lets TeddyCloud encode them to the TAF `target` in the library.
  * Decoding them in the browser takes more than 50 MB of memory per minute of stereo audio, too much
  * for long files on a phone.

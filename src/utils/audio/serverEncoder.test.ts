@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import { encodeOnServer } from "./serverEncoder";
+import { encodeOnServer, encodeTracks } from "./serverEncoder";
 
 const DIRECTORY = /\/encoder_upload_[\w-]+/g;
 
@@ -139,6 +139,55 @@ describe("encodeOnServer", () => {
             expect(calls.filter((call) => call.startsWith("fileDelete"))).toEqual([
                 "fileDelete /dir/a & b.taf",
             ]);
+        });
+    });
+});
+
+describe("encodeTracks", () => {
+    const source = (uid: string, name = `${uid}.mp3`) => ({ uid, name });
+
+    it("counts in the order of the list, whatever the order of the choices", () => {
+        const sources = [source("c"), source("a"), source("d"), source("b")];
+        expect(encodeTracks(sources, { joined: ["b", "a"], chapters: ["d", "c"] })).toEqual({
+            join: [1, 3],
+            chapters: [0, 2],
+        });
+    });
+
+    it("follows a file that moved, and forgets one that is gone", () => {
+        const before = [source("a"), source("b"), source("c")];
+        expect(encodeTracks(before, { joined: ["c"], chapters: ["b"] })).toEqual({
+            join: [2],
+            chapters: [1],
+        });
+
+        const moved = [source("c"), source("a"), source("b")];
+        expect(encodeTracks(moved, { joined: ["c"], chapters: ["b"] })).toEqual({
+            join: [],
+            chapters: [2],
+        });
+
+        const removed = [source("a"), source("c")];
+        expect(encodeTracks(removed, { joined: ["c"], chapters: ["b"] })).toEqual({
+            join: [1],
+            chapters: [],
+        });
+    });
+
+    it("does not join the first file", () => {
+        expect(
+            encodeTracks([source("a"), source("b")], { joined: ["a", "b"], chapters: [] }),
+        ).toEqual({
+            join: [1],
+            chapters: [],
+        });
+    });
+
+    it("does not ask for the chapters of a TAF", () => {
+        const sources = [source("a", "old.TAF"), source("b", "book.m4b")];
+        expect(encodeTracks(sources, { joined: [], chapters: ["a", "b"] })).toEqual({
+            join: [],
+            chapters: [1],
         });
     });
 });
