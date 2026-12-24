@@ -3,6 +3,7 @@ import { useTranslation } from "react-i18next";
 import { Link, useLocation } from "react-router-dom";
 import { MenuProps } from "antd";
 import {
+    CloudUploadOutlined,
     DeliveredProcedureOutlined,
     ExportOutlined,
     InfoCircleOutlined,
@@ -116,6 +117,22 @@ export const TonieboxesSubNav = () => {
             ),
             icon: React.createElement(TonieboxIcon),
             title: t("tonieboxes.navigationTitle"),
+        },
+        {
+            key: "boxupdate",
+            label: (
+                <Link
+                    to="/tonieboxes/boxupdate"
+                    onClick={() => {
+                        setNavOpen(false);
+                        setSubNavOpen(false);
+                    }}
+                >
+                    {t("cfw.update.navigationTitle")}
+                </Link>
+            ),
+            icon: React.createElement(CloudUploadOutlined),
+            title: t("cfw.update.navigationTitle"),
         },
         {
             key: "boxsetup",
@@ -262,6 +279,29 @@ export const TonieboxesSubNav = () => {
                     ),
                     icon: React.createElement(DeliveredProcedureOutlined),
                     title: t("tonieboxes.cc3200BoxFlashing.navigationTitle"),
+                    children: [
+                        {
+                            key: "cc3200legacy",
+                            label: (
+                                <Link
+                                    to="/tonieboxes/boxsetup/cc3200/legacy"
+                                    onClick={() => {
+                                        setNavOpen(false);
+                                        setSubNavOpen(false);
+                                    }}
+                                    style={{
+                                        overflow: "hidden",
+                                        textOverflow: "ellipsis",
+                                        color: "currentColor",
+                                    }}
+                                >
+                                    {t("tonieboxes.cc3200BoxFlashing.legacy.navigationTitle")}
+                                </Link>
+                            ),
+                            icon: React.createElement(DeliveredProcedureOutlined),
+                            title: t("tonieboxes.cc3200BoxFlashing.legacy.navigationTitle"),
+                        },
+                    ],
                 },
                 {
                     key: "cc3235",

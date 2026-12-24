@@ -38,11 +38,13 @@ import { WebAuthPage } from "./pages/settings/WebAuthPage";
 import { LoginPage } from "./pages/LoginPage";
 
 import { TonieboxesPage } from "./pages/tonieboxes/TonieboxesPage";
+import { BoxUpdatePage } from "./pages/tonieboxes/BoxUpdatePage";
 import { BoxSetupPage } from "./pages/tonieboxes/boxsetup/BoxSetupPage";
 import { BoxVersionInformationPage } from "./pages/tonieboxes/boxsetup/BoxVersionInformationPage";
 import { IdentifyBoxVersionPage } from "./pages/tonieboxes/boxsetup/IdentifyBoxVersionPage";
 import { OpenBoxGuidePage } from "./pages/tonieboxes/boxsetup/OpenBoxGuidePage";
 import { CC3200BoxFlashingGuidePage } from "./pages/tonieboxes/boxsetup/cc3200/CC3200BoxFlashingGuidePage";
+import { CC3200LegacyFlashingGuidePage } from "./pages/tonieboxes/boxsetup/cc3200/CC3200LegacyFlashingGuidePage";
 import { CC3235BoxFlashingGuidePage } from "./pages/tonieboxes/boxsetup/cc3235/CC3235BoxFlashingGuidePage";
 import { ESP32BoxFlashingPage } from "./pages/tonieboxes/boxsetup/esp32/ESP32BoxFlashingPage";
 import { ESP32LegacyFlashingGuidePage } from "./pages/tonieboxes/boxsetup/esp32/ESP32LegacyFlashingGuidePage";
@@ -281,6 +283,7 @@ function AuthenticatedApp({
                                 <Route path="/tonies/plugin/:pluginId" element={<PluginPage />} />
 
                                 <Route path="/tonieboxes" element={<TonieboxesPage />} />
+                                <Route path="/tonieboxes/boxupdate" element={<BoxUpdatePage />} />
                                 <Route path="/tonieboxes/boxsetup" element={<BoxSetupPage />} />
                                 <Route
                                     path="/tonieboxes/boxsetup/identifyboxversion"
@@ -309,6 +312,10 @@ function AuthenticatedApp({
                                 <Route
                                     path="/tonieboxes/boxsetup/cc3200/flashing"
                                     element={<CC3200BoxFlashingGuidePage />}
+                                />
+                                <Route
+                                    path="/tonieboxes/boxsetup/cc3200/legacy"
+                                    element={<CC3200LegacyFlashingGuidePage />}
                                 />
                                 <Route
                                     path="/tonieboxes/boxsetup/cc3235/flashing"
