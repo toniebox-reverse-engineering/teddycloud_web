@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import { describe, expect, it, vi } from "vitest";
-import { TeddyCloudApi } from "./TeddyCloudApi";
+import { TeddyCloudApi, withOverlay } from "./TeddyCloudApi";
 import { Configuration } from "../runtime";
 
 describe("TeddyCloudApi.apiPostTeddyCloudFormDataRaw", () => {
@@ -99,5 +99,80 @@ describe("TeddyCloudApi.apiPostTeddyCloudFormDataRaw", () => {
         expect(result).toBe(response);
         expect(result.status).toBe(500);
         expect(result.ok).toBe(false);
+    });
+});
+
+describe("withOverlay", () => {
+    it("starts the query when the path has none", () => {
+        expect(withOverlay("/api/getBoxes", "box-1")).toBe("/api/getBoxes?overlay=box-1");
+    });
+
+    it("continues a query the path already has", () => {
+        expect(withOverlay("/api/getTagInfo?ruid=0123456789abcdef&validate=true", "box-1")).toBe(
+            "/api/getTagInfo?ruid=0123456789abcdef&validate=true&overlay=box-1",
+        );
+    });
+
+    it("leaves the path alone without an overlay", () => {
+        expect(withOverlay("/api/getTagInfo?ruid=0123456789abcdef")).toBe(
+            "/api/getTagInfo?ruid=0123456789abcdef",
+        );
+        expect(withOverlay("/api/getBoxes", "")).toBe("/api/getBoxes");
+    });
+
+    it("does not name the overlay twice", () => {
+        expect(withOverlay("/api/fileMove?special=library&overlay=box-1", "box-1")).toBe(
+            "/api/fileMove?special=library&overlay=box-1",
+        );
+    });
+
+    it("keeps the overlay the path names", () => {
+        expect(withOverlay("/api/settings/removeOverlay?overlay=box-2", "box-1")).toBe(
+            "/api/settings/removeOverlay?overlay=box-2",
+        );
+    });
+
+    it("adds the overlay when the text is only part of an encoded value", () => {
+        expect(withOverlay("/api/fileIndexV2?path=a%26overlay%3Dx", "box-1")).toBe(
+            "/api/fileIndexV2?path=a%26overlay%3Dx&overlay=box-1",
+        );
+    });
+});
+
+describe("the overlay of a request whose path has a query", () => {
+    const calledWith = async (call: (api: TeddyCloudApi) => Promise<unknown>) => {
+        const fetchApi = vi.fn().mockResolvedValue(new Response("OK", { status: 200 }));
+        await call(new TeddyCloudApi(new Configuration({ basePath: "", fetchApi })));
+        return fetchApi.mock.calls[0][0];
+    };
+
+    it("is added with & on a GET", async () => {
+        expect(
+            await calledWith((api) =>
+                api.apiGetTeddyCloudApiRaw("/api/getTagInfo?ruid=0123456789abcdef", "box-1"),
+            ),
+        ).toBe("/api/getTagInfo?ruid=0123456789abcdef&overlay=box-1");
+        expect(
+            await calledWith((api) => api.apiGetTeddyCloudApiRaw("/api/getBoxes", "box-1")),
+        ).toBe("/api/getBoxes?overlay=box-1");
+    });
+
+    it("is added with & when a Tonie of a box is checked", async () => {
+        expect(
+            await calledWith((api) =>
+                api.apiGetTagInfo("0123456789abcdef", "box-1", undefined, true).catch(() => {}),
+            ),
+        ).toBe("/api/getTagInfo?ruid=0123456789abcdef&validate=true&overlay=box-1");
+    });
+
+    it("is added with & on a POST", async () => {
+        expect(
+            await calledWith((api) =>
+                api.apiPostTeddyCloudRaw("/api/fileEncode?special=library", "", "box-1"),
+            ),
+        ).toBe("/api/fileEncode?special=library&overlay=box-1");
+        expect(
+            await calledWith((api) => api.apiPostTeddyCloudRaw("/api/fileDelete", "", "box-1")),
+        ).toBe("/api/fileDelete?overlay=box-1");
     });
 });

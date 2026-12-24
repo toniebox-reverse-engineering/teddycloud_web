@@ -28,6 +28,17 @@ export interface ApiUploadCertPostRequest {
 }
 
 /**
+ * The path with the overlay (the box) as a query parameter: after a "?" when the path has no query yet,
+ * after a "&" when it has one. A path that names an overlay itself is left as it is.
+ */
+export function withOverlay(path: string, overlay?: String): string {
+    if (!overlay || /[?&]overlay=/.test(path)) {
+        return path;
+    }
+    return `${path}${path.includes("?") ? "&" : "?"}overlay=${overlay}`;
+}
+
+/**
  *
  */
 export class TeddyCloudApi extends runtime.BaseAPI {
@@ -572,7 +583,7 @@ export class TeddyCloudApi extends runtime.BaseAPI {
 
         const response = await this.request(
             {
-                path: `${apiPath}${overlay ? "?overlay=" + overlay : ""}`,
+                path: withOverlay(apiPath, overlay),
                 method: "GET",
                 headers: headerParameters,
                 query: queryParameters,
@@ -684,7 +695,7 @@ export class TeddyCloudApi extends runtime.BaseAPI {
         try {
             const response = await this.request(
                 {
-                    path: `${path}${overlay ? "?overlay=" + overlay : ""}`,
+                    path: withOverlay(path, overlay),
                     method: "POST",
                     headers: headerParameters,
                     body: stringToBlob(body?.toString() || ""),
@@ -722,8 +733,7 @@ export class TeddyCloudApi extends runtime.BaseAPI {
         initOverrides?: RequestInit | runtime.InitOverrideFunction,
         headerParameters: runtime.HTTPHeaders = {},
     ): Promise<Response> {
-        const overlaySeparator = path.includes("?") ? "&" : "?";
-        const requestPath = `${path}${overlay ? `${overlaySeparator}overlay=${overlay}` : ""}`;
+        const requestPath = withOverlay(path, overlay);
 
         try {
             const response = await this.request(
