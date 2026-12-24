@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { Card, Checkbox, Tooltip, Typography, theme } from "antd";
+import { Card, Checkbox, Tag, Tooltip, Typography, theme } from "antd";
 import {
     CloudSyncOutlined,
     DownloadOutlined,
@@ -54,6 +54,8 @@ export const TonieCard: React.FC<{
     selectionMode?: boolean;
     selected?: boolean;
     onToggleSelect: (ruid: string) => void;
+    /** global resume waits for a user to choose a position */
+    resumeConflict?: boolean;
 }> = ({
     tonieCard,
     lastRUIDs,
@@ -66,6 +68,7 @@ export const TonieCard: React.FC<{
     selectionMode = false,
     selected = false,
     onToggleSelect,
+    resumeConflict = false,
 }) => {
     const { t } = useTranslation();
     const { token } = useToken();
@@ -617,6 +620,17 @@ export const TonieCard: React.FC<{
                                     />
                                 </Tooltip>
                             ) : null}
+                            {resumeConflict ? (
+                                <Tooltip
+                                    placement="top"
+                                    zIndex={2}
+                                    title={t("cfw.resume.conflict")}
+                                >
+                                    <Tag color="warning" style={{ marginInlineEnd: 0 }}>
+                                        {t("cfw.resume.conflictBadge")}
+                                    </Tag>
+                                </Tooltip>
+                            ) : null}
                             {languageCode && languageCode !== defaultLanguageCode ? (
                                 <Tooltip
                                     placement="top"
@@ -734,6 +748,7 @@ export const TonieCard: React.FC<{
                     title={editModalTitle}
                     onCancel={() => setIsEditModalOpen(false)}
                     onSave={handleSaveChanges}
+                    ruid={tonieCard.ruid}
                     selectedSource={selectedSource}
                     onSelectedSourceChange={(value) => {
                         setSelectedSource(value);
