@@ -2596,6 +2596,7 @@
                         "episode": "Nazwa odcinka Tonie.",
                         "exists": "Czy Tonie istnieje (true/false).",
                         "hasCloudAuth": "Czy Tonie ma autoryzację w chmurze (true/false).",
+                        "isOriginalTonie": "Czy to oryginalny Tonie, a nie własny tag (true/false).",
                         "language": "Język Tonie.",
                         "live": "Czy Tonie jest oznaczony jako live (true/false).",
                         "model": "Model Tonie.",
@@ -2654,6 +2655,7 @@
                 "filterLabel": "Filtr",
                 "filters": "Profile filtrów",
                 "hasCloudAuth": "Ustaw autoryzację chmury",
+                "isOriginalTonie": "Oryginalny Tonie",
                 "hideFilters": "Ukryj filtry",
                 "invalid": "Prawidłowy: nie",
                 "languagePlaceholder": "Wybierz język",
@@ -2672,6 +2674,7 @@
                 "statusFilters": "Filtr statusu",
                 "title": "Pasek filtrów",
                 "unsetHasCloudAuth": "Brak autoryzacji chmury",
+                "unsetIsOriginalTonie": "Nieoryginalny Tonie",
                 "unsetLive": "Live wyłączone",
                 "unsetNoCloud": "Chmura włączona",
                 "valid": "Prawidłowy: tak"

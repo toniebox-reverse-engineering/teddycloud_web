@@ -49,6 +49,7 @@ const makeTonie = (overrides: Partial<TonieCardProps> = {}): TonieCardProps => (
     live: false,
     nocloud: false,
     hasCloudAuth: true,
+    isOriginalTonie: true,
     source: "lib://Series/01.taf",
     audioUrl: "",
     downloadTriggerUrl: "",
@@ -143,6 +144,18 @@ describe("useToniesFilter custom filter", () => {
         const result = applyCustomFilter("live && !nocloud", [matching, noMatch]);
 
         expect(result.map((t) => t.ruid)).toEqual(["match"]);
+    });
+
+    it("tells original tonies from custom tags", () => {
+        const original = makeTonie({ ruid: "original", isOriginalTonie: true });
+        const custom = makeTonie({ ruid: "custom", isOriginalTonie: false });
+
+        expect(applyCustomFilter("isOriginalTonie", [original, custom]).map((t) => t.ruid)).toEqual(
+            ["original"],
+        );
+        expect(
+            applyCustomFilter("!isOriginalTonie", [original, custom]).map((t) => t.ruid),
+        ).toEqual(["custom"]);
     });
 
     it("filters corrupted tonies, a missing corrupt flag counts as not corrupted", () => {

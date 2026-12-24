@@ -41,6 +41,7 @@ const FIELD_ACCESSORS: FIELD_ACCESSOR_MAP = {
     ruid: (t) => t.ruid,
     claimed: (t) => t.claimed,
     hasCloudAuth: (t) => t.hasCloudAuth,
+    isOriginalTonie: (t) => t.isOriginalTonie,
     source: (t) => t.source,
     tracks: (t) => {
         const sourceTracks = t.sourceInfo?.tracks;
@@ -85,7 +86,9 @@ export function useToniesFilter(params: UseToniesFilterParams) {
         nocloudFilter: false,
         unsetNocloudFilter: false,
         hasCloudAuthFilter: false,
+        originalTonieFilter: false,
         unsetHasCloudAuthFilter: false,
+        unsetOriginalTonieFilter: false,
         searchText: "",
         filterLastTonieboxRUIDs: false,
         customFilter: "",
@@ -115,7 +118,9 @@ export function useToniesFilter(params: UseToniesFilterParams) {
         nocloudFilter: state.nocloudFilter,
         unsetNocloudFilter: state.unsetNocloudFilter,
         hasCloudAuthFilter: state.hasCloudAuthFilter,
+        originalTonieFilter: state.originalTonieFilter,
         unsetHasCloudAuthFilter: state.unsetHasCloudAuthFilter,
+        unsetOriginalTonieFilter: state.unsetOriginalTonieFilter,
         searchText: state.searchText,
         filterLastTonieboxRUIDs: state.filterLastTonieboxRUIDs,
         customFilter: state.customFilter,
@@ -478,9 +483,16 @@ export function useToniesFilter(params: UseToniesFilterParams) {
 
     const suggestionsAfterField = (field: string): string[] => {
         if (
-            ["exists", "valid", "corrupt", "live", "nocloud", "claimed", "hasCloudAuth"].includes(
-                field,
-            )
+            [
+                "exists",
+                "valid",
+                "corrupt",
+                "live",
+                "nocloud",
+                "claimed",
+                "hasCloudAuth",
+                "isOriginalTonie",
+            ].includes(field)
         ) {
             return [...LOGICALS];
         }
@@ -583,6 +595,7 @@ export function useToniesFilter(params: UseToniesFilterParams) {
                     "nocloud",
                     "claimed",
                     "hasCloudAuth",
+                    "isOriginalTonie",
                 ].includes(c)
                     ? `!${c}`
                     : c,
@@ -636,7 +649,9 @@ export function useToniesFilter(params: UseToniesFilterParams) {
                 (!effective.nocloudFilter || tonie.nocloud) &&
                 (!effective.unsetNocloudFilter || tonie.nocloud === false) &&
                 (!effective.hasCloudAuthFilter || tonie.hasCloudAuth) &&
-                (!effective.unsetHasCloudAuthFilter || tonie.hasCloudAuth === false),
+                (!effective.unsetHasCloudAuthFilter || tonie.hasCloudAuth === false) &&
+                (!effective.originalTonieFilter || tonie.isOriginalTonie) &&
+                (!effective.unsetOriginalTonieFilter || tonie.isOriginalTonie === false),
         );
 
         if (effective.searchText) {
@@ -700,7 +715,9 @@ export function useToniesFilter(params: UseToniesFilterParams) {
             nocloudFilter: false,
             unsetNocloudFilter: false,
             hasCloudAuthFilter: false,
+            originalTonieFilter: false,
             unsetHasCloudAuthFilter: false,
+            unsetOriginalTonieFilter: false,
             searchText: "",
             filterLastTonieboxRUIDs: false,
             customFilter: "",
@@ -720,7 +737,9 @@ export function useToniesFilter(params: UseToniesFilterParams) {
             nocloudFilter: false,
             unsetNocloudFilter: false,
             hasCloudAuthFilter: false,
+            originalTonieFilter: false,
             unsetHasCloudAuthFilter: false,
+            unsetOriginalTonieFilter: false,
             searchText: "",
             filterLastTonieboxRUIDs: false,
             customFilter: "",
@@ -785,7 +804,9 @@ export function useToniesFilter(params: UseToniesFilterParams) {
         setNocloudFilter: (v) => setPartial({ nocloudFilter: v }),
         setUnsetNocloudFilter: (v) => setPartial({ unsetNocloudFilter: v }),
         setHasCloudAuthFilter: (v) => setPartial({ hasCloudAuthFilter: v }),
+        setOriginalTonieFilter: (v) => setPartial({ originalTonieFilter: v }),
         setUnsetHasCloudAuthFilter: (v) => setPartial({ unsetHasCloudAuthFilter: v }),
+        setUnsetOriginalTonieFilter: (v) => setPartial({ unsetOriginalTonieFilter: v }),
         setFilterLastTonieboxRUIDs: (v) => setPartial({ filterLastTonieboxRUIDs: v }),
         setCustomFilter: (v) => setPartial({ customFilter: v }),
         setFilterName: (v) => setPartial({ filterName: v }),

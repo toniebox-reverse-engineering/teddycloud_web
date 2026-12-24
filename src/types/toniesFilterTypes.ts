@@ -11,7 +11,9 @@ export interface ToniesFilterSettings {
     nocloudFilter: boolean;
     unsetNocloudFilter: boolean;
     hasCloudAuthFilter: boolean;
+    originalTonieFilter: boolean;
     unsetHasCloudAuthFilter: boolean;
+    unsetOriginalTonieFilter: boolean;
     searchText: string;
     filterLastTonieboxRUIDs: boolean;
     customFilter: string;
@@ -39,7 +41,9 @@ export interface ToniesFilterActions {
     setNocloudFilter: (v: boolean) => void;
     setUnsetNocloudFilter: (v: boolean) => void;
     setHasCloudAuthFilter: (v: boolean) => void;
+    setOriginalTonieFilter: (v: boolean) => void;
     setUnsetHasCloudAuthFilter: (v: boolean) => void;
+    setUnsetOriginalTonieFilter: (v: boolean) => void;
     setFilterLastTonieboxRUIDs: (v: boolean) => void;
     setCustomFilter: (v: string) => void;
     setFilterName: (v: string) => void;
