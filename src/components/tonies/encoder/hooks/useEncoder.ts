@@ -9,12 +9,14 @@ import { defaultAPIConfig } from "../../../../config/defaultApiConfig";
 import { MAX_FILES } from "../../../../constants/numbers";
 import { useTeddyCloud } from "../../../../provider/TeddyCloudProvider";
 import { NotificationTypeEnum } from "../../../../types/teddyCloudNotificationTypes";
-import { MyUploadFile, upload as encoderUpload } from "../../../../utils/audio/audioEncoder";
+import { MyUploadFile } from "../../../../utils/audio/audioEncoder";
+import { encodeOnServer } from "../../../../utils/audio/serverEncoder";
 import {
     isInputValid,
     INVALID_NAME_CHARS_DISPLAY as invalidCharactersAsString,
 } from "../../../../utils/validation/fieldInputValidator";
 import { ffmpegSupportedExtensions } from "../../../../utils/files/ffmpegSupportedExtensions";
+import { isIOS } from "../../../../utils/browser/browserUtils";
 import { createQueryString } from "../../../../utils/browser/queryParams";
 import {
     loadWasmEncoder,
@@ -29,7 +31,6 @@ export const useEncoder = () => {
     const { t } = useTranslation();
     const { addNotification, addLoadingNotification, closeLoadingNotification } = useTeddyCloud();
 
-    const [debugPCMObjects, setDebugPCMObjects] = useState(false);
     const [useFrontendEncoding, setUseFrontendEncoding] = useState(false);
     const [useFrontendEncodingSetting, setUseFrontendEncodingSetting] = useState(false);
     const [wasmLoaded, setWasmLoaded] = useState(false);
@@ -53,25 +54,13 @@ export const useEncoder = () => {
     // -------------------------------------------------
 
     useEffect(() => {
-        const fetchDebugPCM = async () => {
-            try {
-                const response = await api.apiGetTeddyCloudSettingRaw(
-                    "debug.web.pcm_encode_console_url",
-                );
-                if (!response.ok) throw new Error(`HTTP error! status: ${response.status}`);
-                const data = await response.json();
-                setDebugPCMObjects(data.toString() === "true");
-            } catch (error) {
-                console.error("Error fetching debug.web.pcm_encode_console_url: ", error);
-            }
-        };
-
         const fetchUseFrontendSetting = async () => {
             try {
                 const response = await api.apiGetTeddyCloudSettingRaw("encode.use_frontend");
                 if (!response.ok) throw new Error(`HTTP error! status: ${response.status}`);
                 const data = await response.json();
-                const useFrontend = data.toString() === "true";
+                // iOS reloads the page when the decoded audio takes too much memory
+                const useFrontend = data.toString() === "true" && !isIOS();
                 setUseFrontendEncodingSetting(useFrontend);
                 setUseFrontendEncoding(useFrontend);
 
@@ -102,7 +91,6 @@ export const useEncoder = () => {
             }
         };
 
-        fetchDebugPCM();
         fetchUseFrontendSetting();
         fetchBitrateSetting();
         // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -242,80 +230,37 @@ export const useEncoder = () => {
 
     const handleUpload = async () => {
         setUploading(true);
-        const formData = new FormData();
         const key = "encoding-" + tafFilename + ".taf";
 
-        addLoadingNotification(key, t("tonies.encoder.uploading"), t("tonies.encoder.uploading"));
-
-        for (const file of fileList) {
-            addLoadingNotification(
-                key,
-                t("tonies.encoder.uploading"),
-                t("tonies.encoder.uploadingDetails", { file: file.name }),
-            );
-            try {
-                await new Promise<void>((resolve, reject) =>
-                    (encoderUpload as any)(
-                        resolve,
-                        reject,
-                        formData,
-                        fileList,
-                        file,
-                        debugPCMObjects,
-                    ),
-                );
-            } catch (error) {
-                addNotification(
-                    NotificationTypeEnum.Error,
-                    t("tonies.encoder.processingError"),
-                    t("tonies.encoder.errorFileProcessing") + error,
-                    t("tonies.title"),
-                );
-                closeLoadingNotification(key);
-                setUploading(false);
-                return;
-            }
-        }
-
-        const currentUnixTime = Math.floor(Date.now() / 1000);
-        const queryParams = {
-            name: tafFilename + ".taf",
-            audioId: currentUnixTime - 0x50000000,
-            path: getPathFromNodeId(treeNodeId),
-            special: "library",
-        };
-
-        setProcessing(true);
-        const queryString = createQueryString(queryParams);
-
         try {
-            addLoadingNotification(
-                key,
-                t("tonies.encoder.processing"),
-                t("tonies.encoder.processingDetails", { file: tafFilename + ".taf" }),
-            );
-            const response = await api.apiPostTeddyCloudFormDataRaw(
-                `/api/pcmUpload?${queryString}`,
-                formData,
+            await encodeOnServer(
+                api,
+                fileList.flatMap(({ file }) => (file ? [file] : [])),
+                `${getPathFromNodeId(treeNodeId)}/${tafFilename}.taf`,
+                (file) =>
+                    addLoadingNotification(
+                        key,
+                        t("tonies.encoder.uploading"),
+                        t("tonies.encoder.uploadingDetails", { file: file.name }),
+                    ),
+                () => {
+                    setProcessing(true);
+                    addLoadingNotification(
+                        key,
+                        t("tonies.encoder.processing"),
+                        t("tonies.encoder.processingDetails", { file: tafFilename + ".taf" }),
+                    );
+                },
             );
             closeLoadingNotification(key);
-            if (response.ok) {
-                addNotification(
-                    NotificationTypeEnum.Success,
-                    t("tonies.encoder.uploadSuccessful"),
-                    t("tonies.encoder.uploadSuccessfulDetails", { file: tafFilename + ".taf" }),
-                    t("tonies.title"),
-                );
-                setFileList([]);
-                setTafFilename("");
-            } else {
-                addNotification(
-                    NotificationTypeEnum.Error,
-                    t("tonies.encoder.uploadFailed"),
-                    t("tonies.encoder.uploadFailedDetails") + response.statusText,
-                    t("tonies.title"),
-                );
-            }
+            addNotification(
+                NotificationTypeEnum.Success,
+                t("tonies.encoder.uploadSuccessful"),
+                t("tonies.encoder.uploadSuccessfulDetails", { file: tafFilename + ".taf" }),
+                t("tonies.title"),
+            );
+            setFileList([]);
+            setTafFilename("");
         } catch (err) {
             closeLoadingNotification(key);
             addNotification(

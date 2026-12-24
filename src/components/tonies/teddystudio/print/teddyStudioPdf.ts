@@ -5,6 +5,7 @@ import { getContrastTextColor } from "../../../../utils/helper";
 import { withBase } from "../../../../utils/basePath";
 import { toImageSrc } from "../../common/utils/imagePathUtils";
 import { loadFlagAsset } from "../../../common/icons/languageFlagAssets";
+import { fetchImage } from "./fetchImage";
 import { buildPdfFromJpegPages, type PdfPageImage } from "./pdfDocument";
 import { createPrintLayout, parseMm, type PrintLabelPlacement } from "./printLayout";
 import { ensurePrintFonts } from "./printFonts";
@@ -74,12 +75,7 @@ class ImageCache {
                 return await loadHtmlImage(url);
             }
 
-            const response = await fetch(url, { credentials: "same-origin" });
-            if (!response.ok) {
-                throw new Error(`HTTP ${response.status}`);
-            }
-
-            const blob = await response.blob();
+            const blob = await fetchImage(url);
             const objectUrl = URL.createObjectURL(blob);
             try {
                 return await loadHtmlImage(objectUrl);

@@ -3,10 +3,12 @@
 ## 0.8.0
 
 - add condition to skip changelog check for dependabot pull requests
+- gui: Tracks of a custom model can be reordered with drag and drop [https://github.com/toniebox-reverse-engineering/teddycloud_web/issues/356](https://github.com/toniebox-reverse-engineering/teddycloud_web/issues/356)
 - Upgrade to cyclone 2.6.6 and reduce cyclone modifications [https://github.com/toniebox-reverse-engineering/teddycloud/pull/559](https://github.com/toniebox-reverse-engineering/teddycloud/pull/559)
 - gui: Fixed opening a subfolder in the library's image view switching back to the audio view and failing to load the folder [https://github.com/toniebox-reverse-engineering/teddycloud_web/pull/370](https://github.com/toniebox-reverse-engineering/teddycloud_web/pull/370)
 - gui: A 401 passed on from the cloud (e.g. by a TonieCard background download) no longer switches the UI to the login page; only the web login's own answer does [https://github.com/toniebox-reverse-engineering/teddycloud_web/issues/357](https://github.com/toniebox-reverse-engineering/teddycloud_web/issues/357)
 - gui: Fixed settings listeners: removing a listener had no effect, and id listeners were added to the general listeners again on every render [https://github.com/toniebox-reverse-engineering/teddycloud_web/issues/365](https://github.com/toniebox-reverse-engineering/teddycloud_web/issues/365)
+- gui: Fixed missing pictures of official Tonies in the TeddyStudio PDF [https://github.com/toniebox-reverse-engineering/teddycloud_web/issues/369](https://github.com/toniebox-reverse-engineering/teddycloud_web/issues/369)
 - gui: Fixed the ESP32 flasher's wrong-chip message showing placeholders instead of the chip types [https://github.com/toniebox-reverse-engineering/teddycloud_web/issues/367](https://github.com/toniebox-reverse-engineering/teddycloud_web/issues/367)
 - Box version (hardware) is now persisted in the overlay config and returned by /api/getBoxes [https://github.com/toniebox-reverse-engineering/teddycloud/issues/561](https://github.com/toniebox-reverse-engineering/teddycloud/issues/561) [https://github.com/toniebox-reverse-engineering/teddycloud/pull/566](https://github.com/toniebox-reverse-engineering/teddycloud/pull/566)
 - gui: Box version on the box card and in box setup now uses the persisted box version, so it stays known after a server restart [https://github.com/toniebox-reverse-engineering/teddycloud/issues/561](https://github.com/toniebox-reverse-engineering/teddycloud/issues/561)
@@ -24,9 +26,11 @@
 - gui: CFW: battery voltage, charge and running time left of a box on its box card [https://github.com/toniebox-reverse-engineering/teddycloud/issues/620](https://github.com/toniebox-reverse-engineering/teddycloud/issues/620)
 - gui: CFW: event tag actions and texts for the idle power-off times of a box [https://github.com/toniebox-reverse-engineering/teddycloud/issues/620](https://github.com/toniebox-reverse-engineering/teddycloud/issues/620)
 - gui: CFW: why and when a build counts as rolled back, on the "Box Update" page [https://github.com/toniebox-reverse-engineering/teddycloud/issues/620](https://github.com/toniebox-reverse-engineering/teddycloud/issues/620)
+- gui: The browser encoder keeps the end of the audio, and files shorter than 60 ms are no longer empty [https://github.com/toniebox-reverse-engineering/teddycloud/pull/638](https://github.com/toniebox-reverse-engineering/teddycloud/pull/638)
 - gui: ESP32 box setup: "Reset Box" now asks before writing and asks again for a backup of another box (MAC in the file name); a loaded file has to pass the patch step, a cancelled file dialog no longer leaves the page busy, and the chosen baud rate is used [https://github.com/toniebox-reverse-engineering/teddycloud_web/issues/359](https://github.com/toniebox-reverse-engineering/teddycloud_web/issues/359)
 - gui: CFW: set up a CC3200 box in the browser over Web Serial (backup, certificates, CA, bootloader, SD card content) for the custom firmware or for the original firmware with the HackieboxNG patches, or only the SD card content as a zip [https://github.com/toniebox-reverse-engineering/teddycloud/issues/437](https://github.com/toniebox-reverse-engineering/teddycloud/issues/437)
 - gui: CFW: the ESP32 flasher can write the custom firmware beside the original firmware, so the box starts it right after flashing [https://github.com/toniebox-reverse-engineering/teddycloud/issues/620](https://github.com/toniebox-reverse-engineering/teddycloud/issues/620)
+- gui: Server-side encoding uploads the original files instead of decoding them in the browser first, so large files no longer crash the page on iOS [https://github.com/toniebox-reverse-engineering/teddycloud_web/issues/196](https://github.com/toniebox-reverse-engineering/teddycloud_web/issues/196) [https://github.com/toniebox-reverse-engineering/teddycloud/issues/384](https://github.com/toniebox-reverse-engineering/teddycloud/issues/384)
 
 ### Commits
 
