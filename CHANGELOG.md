@@ -4,6 +4,7 @@
 
 - add condition to skip changelog check for dependabot pull requests
 - gui: Tracks of a custom model can be reordered with drag and drop [https://github.com/toniebox-reverse-engineering/teddycloud_web/issues/356](https://github.com/toniebox-reverse-engineering/teddycloud_web/issues/356)
+- gui: The GUI settings can be saved on TeddyCloud and loaded in another browser, per user when the web login is on [https://github.com/toniebox-reverse-engineering/teddycloud/issues/383](https://github.com/toniebox-reverse-engineering/teddycloud/issues/383)
 - Upgrade to cyclone 2.6.6 and reduce cyclone modifications [https://github.com/toniebox-reverse-engineering/teddycloud/pull/559](https://github.com/toniebox-reverse-engineering/teddycloud/pull/559)
 - gui: Fixed opening a subfolder in the library's image view switching back to the audio view and failing to load the folder [https://github.com/toniebox-reverse-engineering/teddycloud_web/pull/370](https://github.com/toniebox-reverse-engineering/teddycloud_web/pull/370)
 - gui: A 401 passed on from the cloud (e.g. by a TonieCard background download) no longer switches the UI to the login page; only the web login's own answer does [https://github.com/toniebox-reverse-engineering/teddycloud_web/issues/357](https://github.com/toniebox-reverse-engineering/teddycloud_web/issues/357)
