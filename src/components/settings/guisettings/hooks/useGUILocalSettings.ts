@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { TeddyCloudApi } from "../../../../api";
 import { defaultAPIConfig } from "../../../../config/defaultApiConfig";
+import { useAuth } from "../../../../provider/AuthProvider";
 import { useTeddyCloud } from "../../../../provider/TeddyCloudProvider";
 import { NotificationTypeEnum } from "../../../../types/teddyCloudNotificationTypes";
 import { generateUUID } from "../../../../utils/ids/generateUUID";
@@ -13,6 +14,8 @@ const api = new TeddyCloudApi(defaultAPIConfig());
 
 const NOTIFICATIONS_STORAGE_KEY = "notifications";
 const MAX_STORED_NOTIFICATIONS = 500;
+/** Belong to one browser, so they are not saved on the server */
+const BROWSER_ONLY_KEYS = [NOTIFICATIONS_STORAGE_KEY, "web_gitSha"];
 
 const isRecord = (value: unknown): value is Record<string, unknown> =>
     typeof value === "object" && value !== null && !Array.isArray(value);
@@ -62,9 +65,20 @@ const normalizeStoredNotifications = (value: unknown): unknown[] => {
     });
 };
 
+/** Document in TeddyCloud's JSON store, one per web user. Its name allows letters, digits and -_. only. */
+export const guiSettingsPath = (username?: string) => {
+    const user = (username ?? "").replace(
+        /[^A-Za-z0-9_-]/g,
+        (char) => `.${char.charCodeAt(0).toString(16)}`,
+    );
+    return `/api/jsonStore/${`gui-settings${user && `.${user}`}`.slice(0, 64)}`;
+};
+
 export const useGuiLocalSettings = () => {
     const { t } = useTranslation();
     const { addNotification, reloadNotifications } = useTeddyCloud();
+    const { enabled, loggedIn, username } = useAuth();
+    const serverPath = guiSettingsPath(enabled && loggedIn ? username : undefined);
 
     const [localSettings, setLocalSettings] = useState<LocalSettings>({});
 
@@ -89,7 +103,7 @@ export const useGuiLocalSettings = () => {
         loadLocalSettings();
     }, [loadLocalSettings]);
 
-    const exportLocalStorage = useCallback(async () => {
+    const buildExport = useCallback(async (skipKeys: string[] = []) => {
         const exportData: Record<string, unknown> = {};
         let tcversion = "";
 
@@ -108,7 +122,7 @@ export const useGuiLocalSettings = () => {
 
         for (const key of userStorage.keys()) {
             const rawValue = userStorage.getItem(key);
-            if (rawValue === null) continue;
+            if (rawValue === null || skipKeys.includes(key)) continue;
 
             try {
                 exportData[key] = JSON.parse(rawValue);
@@ -116,6 +130,12 @@ export const useGuiLocalSettings = () => {
                 exportData[key] = rawValue;
             }
         }
+
+        return exportData;
+    }, []);
+
+    const exportLocalStorage = useCallback(async () => {
+        const exportData = await buildExport();
 
         const now = new Date();
         const pad = (n: number) => n.toString().padStart(2, "0");
@@ -133,7 +153,7 @@ export const useGuiLocalSettings = () => {
         a.download = filename;
         a.click();
         URL.revokeObjectURL(url);
-    }, []);
+    }, [buildExport]);
 
     const importFromJsonString = useCallback(
         (jsonString: string) => {
@@ -188,6 +208,41 @@ export const useGuiLocalSettings = () => {
         [addNotification, loadLocalSettings, reloadNotifications, t],
     );
 
+    const saveToServer = useCallback(async () => {
+        try {
+            const exportData = await buildExport(BROWSER_ONLY_KEYS);
+            await api.apiPostTeddyCloudRaw(serverPath, JSON.stringify(exportData));
+            addNotification(
+                NotificationTypeEnum.Success,
+                t("settings.guiSettings.savedToServer"),
+                t("settings.guiSettings.savedToServerDetails"),
+                t("settings.title"),
+            );
+        } catch (err) {
+            addNotification(
+                NotificationTypeEnum.Error,
+                t("settings.guiSettings.saveToServerFailed"),
+                String(err),
+                t("settings.title"),
+            );
+        }
+    }, [addNotification, buildExport, serverPath, t]);
+
+    const loadFromServer = useCallback(async () => {
+        try {
+            const response = await api.apiGetTeddyCloudApiRaw(serverPath);
+            importFromJsonString(await response.text());
+        } catch (err) {
+            const nothingSaved = (err as { response?: Response }).response?.status === 404;
+            addNotification(
+                nothingSaved ? NotificationTypeEnum.Info : NotificationTypeEnum.Error,
+                t("settings.guiSettings.jsonLoadFailed"),
+                nothingSaved ? t("settings.guiSettings.nothingOnServer") : String(err),
+                t("settings.title"),
+            );
+        }
+    }, [addNotification, importFromJsonString, serverPath, t]);
+
     const settingKeys = useMemo(() => Object.keys(localSettings), [localSettings]);
 
     return {
@@ -195,6 +250,8 @@ export const useGuiLocalSettings = () => {
         settingKeys,
         exportLocalStorage,
         importFromJsonString,
+        saveToServer,
+        loadFromServer,
         reload: loadLocalSettings,
     };
 };

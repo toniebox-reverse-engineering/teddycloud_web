@@ -1,16 +1,22 @@
 import { Alert, Button, Collapse, Divider, Typography, Upload } from "antd";
 import type { UploadProps } from "antd";
-import { UploadOutlined } from "@ant-design/icons";
+import { CloudDownloadOutlined, CloudUploadOutlined, UploadOutlined } from "@ant-design/icons";
 import { useTranslation } from "react-i18next";
 import { useGuiLocalSettings } from "./hooks/useGUILocalSettings";
 
-const { Title, Text } = Typography;
+const { Paragraph, Title, Text } = Typography;
 
 export const GuiLocalStorageSettings = () => {
     const { t } = useTranslation();
 
-    const { localSettings, settingKeys, exportLocalStorage, importFromJsonString } =
-        useGuiLocalSettings();
+    const {
+        localSettings,
+        settingKeys,
+        exportLocalStorage,
+        importFromJsonString,
+        saveToServer,
+        loadFromServer,
+    } = useGuiLocalSettings();
 
     const beforeUpload: UploadProps["beforeUpload"] = (file) => {
         const reader = new FileReader();
@@ -45,7 +51,7 @@ export const GuiLocalStorageSettings = () => {
             <Title level={2}>{t("settings.guiSettings.title")}</Title>
             <Divider />
 
-            <div style={{ display: "flex", gap: 8, marginBottom: 16 }}>
+            <div style={{ display: "flex", flexWrap: "wrap", gap: 8, marginBottom: 16 }}>
                 {settingKeys.length > 0 && (
                     <Button type="primary" onClick={exportLocalStorage}>
                         {t("settings.guiSettings.exportSettings")}
@@ -57,7 +63,17 @@ export const GuiLocalStorageSettings = () => {
                         {t("settings.guiSettings.importSettings")}
                     </Button>
                 </Upload>
+
+                {settingKeys.length > 0 && (
+                    <Button icon={<CloudUploadOutlined />} onClick={saveToServer}>
+                        {t("settings.guiSettings.saveToServer")}
+                    </Button>
+                )}
+                <Button icon={<CloudDownloadOutlined />} onClick={loadFromServer}>
+                    {t("settings.guiSettings.loadFromServer")}
+                </Button>
             </div>
+            <Paragraph type="secondary">{t("settings.guiSettings.serverHint")}</Paragraph>
 
             {settingKeys.length === 0 ? (
                 <Alert type="info" title={t("settings.guiSettings.noLocalSettings")} />
